@@ -1,0 +1,1294 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.83in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{inklink}{RGB}{25,49,68}
+\usepackage[unicode,colorlinks=true,allcolors=inklink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Qian Peng and Peiwei Wu},pdftitle={The Bass--Quillen conjecture in dimension five in mixed characteristic for primes at least five}}
+\newcommand{\bibdoi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\result}[1]{\par\addvspace{.7\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{1}
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\raggedbottom
+\title{The Bass--Quillen conjecture in dimension five\\[2pt]
+in mixed characteristic for primes at least five}
+\author{Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}}\and Peiwei Wu}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every Noetherian regular local ring \((R,\mathfrak m)\) of mixed characteristic \((0,p)\) with \(d=\dim R\le5\) and \(p\ge5\), every finitely generated projective module over \(R[T_1,\ldots,T_s]\) is free for every finite \(s\) (Theorem~I).
+This includes \(d=p=5\) with arbitrary ramification, without excellence or Henselianity.
+The key step is to complete a unimodular four-row symplectically. An integral matrix on a quadric permits a change of frame modulo \(p\), after which a finite projection gives a linear entry.
+For every prime and every \(d\ge4\), raising the first entry of a unimodular \(d\)-row over \(R[T]\) to a suitable power of \(p\) makes the row elementary. In dimension four, powers prime to \(p\) act bijectively on elementary orbits (Theorem~II).
+In dimension six and for \(p\ge5\), we reduce symplectic completion of four-rows to rows with a constant entry. For \(p\ge7\) we obtain completion if the corresponding hypersurface over the completed base is regular or empty after inverting \(p\) (Theorem~III).
+\end{abstract}
+
+\section{Introduction}
+
+Let \((R,\mathfrak m)\) be a Noetherian regular local ring of dimension \(d\) and mixed characteristic \((0,p)\).
+The Bass--Quillen conjecture asks whether finite projective modules over a polynomial ring over a regular Noetherian ring are extended from the coefficient ring \cite{Bass,Quillen}. In the local case extension amounts to freeness.
+Lindel's theorem and general N\'eron desingularization give the field-containing case. Popescu's results also give the unramified case \cite{Lindel,Popescu,PopQ}. Thus the issue here is the case \(p\in\mathfrak m^2\). In this case even the reduction \(R/pR\) may be nonreduced.
+
+\result{Theorem~I.}
+For \(d\le5\) and \(p\ge5\), every finitely generated projective module over \(R[T_1,\ldots,T_s]\) is free, for every finite \(s\ge0\).
+In particular every unimodular four-row over \(R[T]\) has a symplectic completion.
+There is no condition on the divisor of \(p\), the residue field, excellence or Henselianity.
+
+Rao proved freeness over \(R[T]\) in dimension three when \(6\) is a unit \cite[Theorem~2]{Rao}. His proof uses alternating forms and elementary orbits of rows. In dimension five a direct use of the factorial \(5!\) in length six would exclude the prime five. We handle this length over the regular ring by a curve argument (Appendix~A). The last cancellation in rank two then requires control of a symplectic plane in size four. The integer governing our change of frame in that size is \(4\cdot3!=24\), which is invertible even when \(p=5\).
+
+\paragraph{Notation.}
+Write \(A=R[T]\), \(e=e_1\), \(\operatorname{Um}_n\) for unimodular rows and \(E_n\) for the elementary group. We use right actions.
+A row is elementary if it belongs to \(e E_n\), and \(\sim_E\) denotes elementary equivalence. For \(j>0\) put
+\[
+ P_j(u_1,u_2,\ldots,u_n)=(u_1^j,u_2,\ldots,u_n).
+\]
+In even sizes use \(J_n=J_2^{\perp n/2}\), where \(J_2\) has rows \((0,1),(-1,0)\). A linear or symplectic completion has the given first row and belongs to \(\mathrm{SL}_n\) or \(\mathrm{Sp}_n\), respectively. All coefficient rings are commutative. The rows in the next two statements are over \(A\).
+
+\result{Theorem~II.}
+For every prime \(p\), every \(d\ge4\) and every \(u\in\operatorname{Um}_d(A)\) there is an integer \(h=h(u)\ge1\) such that
+\[
+                         P_{p^h}u\in eE_d(A).
+\]
+If \(d=4\), then for every positive \(k\) prime to \(p\), the map \(P_k\) induces a bijection of \(\operatorname{Um}_4(A)/E_4(A)\).
+
+There are uniform exponents for completion. Writing \(b_d=(d-1)!\), we obtain linear completion of \(P_{p^{v_p(b_d)}}u\). If \(d\) is even and \(u\) is elementary modulo \(p\), we obtain symplectic completion of \(P_{p^{v_p(4b_d)}}u\) (\S\,11.1).
+In four entries the period argument works over any commutative ring. As soon as \(P_{p^h}u\) is elementary, \(P_j u\sim_E u\) for every positive \(j\equiv1\bmod p^h\).
+
+\result{Theorem~III.}
+Suppose \(d=6\) and \(p\ge5\). Every unimodular four-row either acquires a symplectic completion during the reduction or reduces, preserving symplectic completability in both directions, to
+\[
+          (1+pbZ(T),\ g(T),\ c,\ a+bT)
+\]
+with \(p,a,b\) a regular sequence, \(c\in\mathfrak m\smallsetminus\{0\}\) and \((R/(a,b))[1/p]\) regular.
+If \(p\ge7\) and \((\widehat R/c\widehat R)[1/p]\) is regular or zero, the resulting row completes symplectically. Here \(\widehat R\) denotes the \(\mathfrak m\)-adic completion.
+
+The general ramified cases with \(p\in\{2,3\}\) in dimensions four and five, and the unrestricted conjecture in dimensions at least six, remain open in this work.
+At the two small primes one cannot invert 24 modulo \(p^h\). In dimension six the substitution producing \(c\) can force a singular generic hypersurface, as the example in \S\,12.3 shows.
+
+\paragraph{The change of frame.}
+For a four-row \(u\) in dimension five write \(\bar u\) for its reduction modulo \(p\). We prove directly that some \(P_{p^h}\bar u\) is elementary. Choose \(m>0\) with \(24m\equiv1\bmod p^h\). The period identity gives \(P_{24m}\bar u\sim_E\bar u\) without a group law on these orbits. The integral matrix of \S\,6.1 evaluated at \(P_m u\) gives a symplectic matrix \(H\) whose first row reduces to that orbit. Thus it suffices to lift an elementary word \(\bar U\) with \(\bar u\bar U=e\bar H\). The row \(uUH^{-1}\) now reduces to \(e\), and the completion problem is unchanged.
+
+\paragraph{Finite projection.}
+
+A unimodular polynomial row of length at least three over \(R\) that is elementary modulo \(p\) can be moved by elementary operations to have first entry \(f\) with
+\[
+       f(0)=1,\quad f\equiv1\bmod p,\quad
+       \operatorname{lc}(f)=p^N,\quad \deg f>0. \tag{1}\label{eq:1}
+\]
+In particular its zero scheme is finite \emph{over the whole of} \(\operatorname{Spec} R[1/p]\). When \(\dim R=5\) or 6, a four-row as above can then be given an entry \(a+bT\) with \(p,a,b\) a regular sequence and \((R/(a,b))[1/p]\) regular, unless the row already reduces. This statement does not require any power of a coordinate.
+
+To see the role of \eqref{eq:1}, suppose we want to change the last coordinate of \((f,g,h,k)\). We prescribe its value on \(f=g=h=0\). Over a four-dimensional base in characteristic zero, two movable equations on a finite scheme can exclude fibres of length three. Thus \(1,T\) suffice to interpolate the prescribed value. At points of the projected cut the two interpolating coefficients cannot both vanish. Everywhere else we can vary them independently. Finiteness makes this last assertion hold on an open set covering every possible common zero. With just a quasi-finite projection a missing boundary can obstruct such variation. In particular, obtaining finiteness only after inverting an additional coefficient would leave a gap in the \(p\)-power argument of \S\,7.
+
+The proof of Theorem~I occupies \S\S\,2--8 and Appendix~A. Theorem~II uses the lifting obstruction of \S\,9 and the special fibres of \S\,10. Section~12 proves Theorem~III. The descent tests in \S\,13 are independent of the proofs of the three theorems.
+
+\section{A leading coefficient from an elementary word}
+
+\result{Lemma~2.1.} Let \(s\) be a nonzerodivisor of a ring \(B\) and \(n\ge3\). Suppose \(u\in\operatorname{Um}_n(B[T])\) is elementary over \(B[1/s][T]\). For any \(h\ge1\), one can right multiply by an elementary matrix congruent to the identity modulo \(s^h T\) so that the resulting row has leading vector \(s^N e\) in an arbitrarily high degree. The leading vector means the vector of coefficients at the largest degree present anywhere in the row.
+
+\par\smallskip\noindent\emph{Proof.}\enspace Put \(C=B[1/s][T]\). Choose \(G\in E_n(C)\) with \(eG=u\). Reduce the whole matrix to the identity by \emph{left} elementary operations. When the first row changes from \(v\) to \(v+\alpha w\), insert the other basis row \(w\) between them. Each neighboring pair in the resulting list occurs, in that order, in an elementary basis up to a signed permutation of determinant one. The signs of the two chosen rows can be kept since a third row is available. Omit the steps not changing the first row. If the list is empty use \(e,e_2,e\). More precisely the list is
+\[
+                   u=v_0,v_1,\ldots,v_t=e,\qquad t>0 .
+\]
+For each \(i\) take the dual column \(z_i\) of \(v_{i-1}\) in a basis starting with \(v_{i-1},v_i\). Then
+\[
+ v_{i-1}z_i=1,\quad v_i z_i=0,\quad N_i=z_i v_i,\quad
+             uN_1\cdots N_t=e. \tag{2}\label{eq:2}
+\]
+In particular \(I+X N_i\) is an elementary conjugate of a single elementary matrix over \(C[X]\), based at \(X=0\). By Suslin's dilation lemma \cite{Suslin} over \(B[T]\), \(I+s^{d_i}X N_i\) belongs to \(E_n(B[T,X])\) for \(d_i\) sufficiently large. Enlarge each \(d_i\) so every coefficient of \(s^{d_i}N_i\) belongs to \(s^h B\). Equalities after clearing denominators hold over the original ring by injectivity.
+
+Choose \(M\) greater than \(\deg u+\sum_i\max(0,\deg N_i)\) and substitute \(X=T^M\) in every factor. In
+\[
+                  u\prod_{i=1}^t(I+s^{d_i}T^M N_i)
+\]
+each proper subproduct has degree strictly less than \(tM\), while the full subproduct is \(s^{\sum d_i}T^{tM}e\) by \eqref{eq:2}. The congruence and the degree assertion follow. \hfill\(\square\)
+
+This lemma retains the original rank. In particular it does not amount to clearing denominators in a completion of \(u\), which could produce a determinant that is a nonunit.
+
+\result{Corollary~2.2.} If \(R\) is as in \S\,1 with arbitrary \(p\), every unimodular row of length \(n\ge3\) elementary modulo \(p\) admits \eqref{eq:1}.
+
+Lift the elementary word modulo \(p\) and use a constant elementary correction so that the row at zero is exactly \(e\) and its reduction is still \(e\). For example the first constant entry is a unit, so clear the others and scale reciprocally by this unit. Over the regular ring \(R[1/p]\) containing a field, the kernel of this row is extended by the field-containing case of Bass--Quillen and patching \cite{Lindel,Popescu,Quillen}. At zero it is free. Complete to determinant one, normalizing the matrix at zero by a left constant fixing \(e\). By Stavrova's homotopy invariance for \(\mathrm{SL}_n/E_n\) over regular rings containing a field, this matrix is elementary. Apply Lemma~2.1 with \(s=p\). Since \(f=1+pF\), the class of \(-F\) in \(A/f\) inverts \(p\). Since \(p^{-N} f\) is monic over \(R[1/p]\), this quotient is finite free there.
+
+\section{Finite cuts on the characteristic-zero locus}
+
+We give the argument allowing repeated cuts. Start with \(B=R\), \(\dim R=D\). At a later step \(B\) is a quotient of \(R\) by part of a regular sequence, \(p\) remains regular, \(j=\dim B\), and the cuts have independent differentials on the completed generic fibre as specified below. In particular \(B[1/p]\) is regular. Set \(U=B[1/p]\). Consider
+\[
+             (f,w_1,\ldots,w_m,k),\qquad m\ge2
+\]
+over \(B[T]\), with \eqref{eq:1} and all entries other than \(f\) zero modulo \(p\). In \(L=B[T]/f\) change \(w_i\) to \(h_i=w_i+k\sum_{q=0}^{r}\lambda_{iq}T^q\). Use integers for the coefficients. Put \(C=L/(h_1,\ldots,h_m)\).
+
+\result{Fibre count.} For general choices in the sense below, \(\dim C\le j-1-m\), and if \((r+1)m>j-1\), every fibre of \(C\) over \(U\) has vector-space dimension at most \(r\). Indeed \(L\) is finite over \(U\), of dimension at most \(j-1\). A geometric fibre of length at least \(i\) has a quotient by a monic divisor of \(f\) of degree \(i\), even when roots coincide. The scheme of such divisors, defined by division with remainder, has finite geometric fibres. It has dimension at most \(j-1\) by the finite-type dimension formula. On the quotient \(k\) must be a unit by the original unimodularity. The equations \(h_i=0\) on the quotient prescribe \(i\) independent coefficients per polynomial, using its monomial basis. For \(i=1,r+1\) the resulting incidence dimensions are at most
+\[
+             j-1+m(r+1)-mi .
+\]
+Specialize parameters successively to integers avoiding their values at the finitely many generic points of all current incidences. In characteristic zero this is possible and each surviving dimension drops by at least one. For \(i=1\) the incidence is the scheme of points of the cut. This proves both bounds.
+
+If \(C=0\), there is a redundant entry, hence an elementary row. Otherwise \(k\) is a unit in \(C\). By the fibre count and Nakayama, \(1,T,\ldots,T^{r-1}\) generate \(C\) as a \(U\)-module. Write
+\[
+             p^v k=\sum_{i=0}^{r-1} a_i T^i\quad\text{in } C,\qquad a_i\in pB. \tag{3}\label{eq:3}
+\]
+Here \(v\) clears denominators and can be increased. The common zero scheme of the \(a_i\) over \(U\) is disjoint from \(V(JU)\), where \(J=\ker(B\to C)\), since the projection of the cut is closed, with this image. The ideal \(J\) is \(p\)-saturated. To bound its height, observe that finiteness over \(U\) gives \(\dim U/JU=\dim C\le j-1-m\). For each minimal prime \(P\) over \(J\) the local domain \(B/P\) has \(p\) nonzero and noninvertible. Inverting it leaves dimension \(\dim B/P-1\), by completing \(p\) to a system of parameters and cutting by the others. Use equidimensionality and catenarity of the local complete intersection. Hence \(\dim B/J\le j-m\). Thus \(J\) has height at least \(m\). No prime of height at most \(m\) containing \(p\) contains \(J\).
+
+Use one of the following choices.
+
+\begin{itemize}
+\item For \(j\ge6,\ m=j-3\), take \(r=1\), since \(2(j-3)>j-1\).
+\item For \(j=5\) or \(6,\ m=2\), take \(r=2\), since \(6>j-1\).
+\end{itemize}
+
+Vary the coefficients in \eqref{eq:3} by elements of \(J\) to make \(p,a_0,\ldots,a_{r-1}\) regular, successively avoiding the associated primes of the preceding quotient. This works by the height calculation, since \(B\) is Cohen--Macaulay and \(r\le m\). For the avoidance in a coset, at each prime containing the given coefficient choose an element of \(J\) in all the other primes and outside this one and add the sum. The primes at a given stage have equal height. All coefficients remain nonunits. Further changes by \(pJ\) preserve regularity of this sequence.
+
+\result{Regularity over \(U\).} We can make the common zero scheme over \(U\) regular, including after base change to \(\widehat R[1/p]\), with independent differentials there. We include the details because the original local ring need not be excellent.
+
+Use the Cohen presentation of \(\widehat R\) over a complete coefficient DVR \(V\) of uniformizer \(p\). In the unramified case use \(D-1\) power series coordinates from \(R\) complementing \(p\). In the ramified case use \(D\) parameters from \(R\), with one relation \(p-g\) where \(g\) has order at least two in the coordinates. Indeed one can expand \(p\) successively in the parameters, starting in order two. The resulting complete regular hypersurface surjects onto \(\widehat R\) and has the same dimension.
+
+In \(V[[z_1,\ldots,z_b]][1/p]\) the formal partials detect the cotangent space at each maximal ideal. The contracted prime has a one-dimensional local domain quotient, since in dimension at least two a nonunit avoiding the finitely many height-one primes over \(p\) would give a height-one prime avoiding \(p\). The complete one-dimensional quotient is finite over \(V\) by successive approximation modulo \(p\), with the same residue field. Each coordinate is therefore separably algebraic after inversion, and its minimal polynomial over \(\operatorname{Frac}V\) gives a nonzero derivative in just that direction. The dimension of the regular local ring is \(b\), proving the cotangent assertion. The relation \(p-g\), when present, has nonvanishing gradient at every such point where it vanishes, since the quotient is regular. The minors giving the independent derivatives cover the whole generic fibre since they cover all maximal ideals.
+
+On each chart eliminate the differentials of the relation and of the previously chosen cuts, leaving \(q=j-1\) tangent directions. The chart has dimension at most \(q\). On the complement of \(V(J)\) perturb each coefficient independently by integer combinations of \(w,wz_i\) for a finite generating list \(w\) of \(pJ\). Where \(w\) is a unit, these give arbitrary values and first derivatives in the chosen directions, by the product rule. With \(N\) parameters the incidence of \(r\) zero values and derivative rank below \(r\) has dimension at most
+\[
+                  q+N-r-(q-r+1)=N-1.
+\]
+This uses the rank strata of an \(r\)-by-\(q\) matrix, or elimination on its pivot charts. The integer specialization used for the fibre count removes this incidence. On \(V(J)\) simultaneous vanishing was excluded already. Independence implies a regular quotient by the local parameter criterion. Faithful flatness of the completed localization descends regularity. No assertion about regularity of arbitrary formal fibres of \(R\) is used.
+
+Finally implement \eqref{eq:3} on the actual row. Modulo \(f\), scale \(k\) by \(p^v\) and \(h_1\) by \(p^{-v}\) by a reciprocal elementary diagonal. The ideal of the \(h_i\) has not changed. Add their multiples to make the last slot the polynomial in \eqref{eq:3}, lift the elementary operations and correct by \(f\). The intermediate slots can be cleared modulo \(p\) by \(f\). The constant case allows passage to \(B/a_0\), and the unchanged \(f\) still satisfies \eqref{eq:1}. A word in the shortened row always lifts, with errors removed by the appended constants. In the linear case one may replace \(H=a+bT\) by \((1-f)H\) when the full row is to be standard modulo \(p\). The exact slot \(H\) is recovered by adding \(fH\).
+
+Thus for length \(D-1\), the finite projection makes the last nonconstant problem a four-row over a five-dimensional complete intersection, with a linear entry as claimed. Neither the dimension of the ambient ring nor its singularities after reduction modulo \(p\) have been traded for a smoothness assumption.
+
+\section{Elementary transport and the supporting constant cuts}
+
+We need results on auxiliary rings that can be singular. In \S\S\,4--5 let \(B\) be a universally catenary Noetherian local ring of finite dimension \(j\). The original regular local ring is universally catenary, and all the coefficient rings in question are quotients or finite algebras over it.
+
+\result{Stable range.} For \(j\ge1\) the Bass stable rank of \(B[T]\) is at most \(j+1\). In shortening a row with \(j+1\) retained entries and last entry \(b\), first shorten over the residue polynomial ring, of stable rank at most two, and lift the changes. In the open where \(b\) is invertible and the contraction is not the closed point, all primes have height at most \(j\), by the polynomial height bound. Add multiples of \(b\) with coefficients in \(\mathfrak m_B[T]\) to the retained entries successively. At each step avoid the finitely many generic points of the current common zero locus there, by the incomparable-prime avoidance used in \S\,3. After \(j+1\) changes no point remains. Elsewhere the shortening already works. In dimension zero use reduction modulo the nilradical. In particular elementary transitivity and injectivity into stable \(K_1\) hold in sizes at least \(\max(3,j+2)\) by shortening and Bass--Vaserstein stability \cite[Chapter~III]{WeibelBook}.
+
+\result{Transport.} A polynomial path of unimodular rows of length at least three with elementary completions locally over its coefficient ring has elementarily equivalent endpoints. For a completion \(G(Z)\) over a principal patch with denominator \(d\), apply elementary dilation to \(G(Z)^{-1}G(Z+X)\), which is based at \(X=0\). After \(X\mapsto d^N X\) it lifts to an elementary matrix. A further dilation kills any discrepancy in the row identity, since it vanishes at \(X=0\) and after localization. Express 1 as a sum of multiples of the powers for a finite cover and telescope the translations. In particular \(P_k\) preserves elementary equivalence. To see this, power the straight-line path for one elementary addition. Locally a unit coordinate either stays a unit or the changing slot and its source generate the unit ideal along the path. The radical criterion preserves this generation after powering. A spare slot gives an elementary completion.
+
+In even size at least four, an elementary change preserves symplectic completability. For the same linear path before powering, locally a fixed unit coordinate gives a symplectic frame elementary as a linear matrix. Use a signed permutation of pairs, reciprocal scaling of a pair and the isometries on a plane plus the remaining space with form \(\psi\)
+\[
+\begin{aligned}
+ (a,b,w)&\mapsto(a+\psi(v,w)+\lambda b,b,w+bv),\qquad\\
+ (a,b,w)&\mapsto(a,b-\psi(v,w)+\lambda a,w+av).                    \end{aligned}\tag{4}\label{eq:4}
+\]
+If only the changing slot was a unit, first undo the change by a symplectic shear. For unpaired positions include the mate shear, which leaves the restored slot unchanged. The same transport proof gives a symplectic transporter elementary linearly, since a further dilation also kills the errors in the isometry equations. The first shear in \eqref{eq:4} clears a partner \((a,1,w)\) while fixing the first unit vector.
+
+\result{Lifting through a quotient.} For an ideal \(I\subset\mathfrak m_B\) let \(B'=B\times_{B/I}B\). This is local, finite over \(B\), of dimension \(j\), and polynomial extension commutes with the double. A row \(u\equiv e\bmod I\) pairs with \(e\) on the second branch to give a unimodular row. For \(uy=1\), the adjusted dual \(e^t+(1-u_1)y\) reduces to \(e^t\). If a completion of the pair has components \(G,H\), the matrix
+\[
+                              H^{-1}G \tag{5}\label{eq:5}
+\]
+has first row \(u\) and reduces to \(I_n\). The equality \(eH^{-1}=e\) explains the order of the factors. This holds linearly or symplectically.
+
+It follows that stably elementary size-\(n\) matrices over \((B/I)[T]\) lift to \(\mathrm{SL}_n(B[T])\) if every longer row on \(B'[T]\) completes linearly. Lift an elementary word for a stabilization. Align its extra row by right multiplying by the inverse of the relative completion \eqref{eq:5}, then clear its column by relative row additions and delete it. Repeat. The symplectic version uses stably elementary symplectic matrices, and symplectic completion on the double in even lengths at least \(n+2\). Align an extra plane's first vector and use \eqref{eq:4} to align its partner by a change equal to the identity modulo \(I\). The remaining matrix is symplectic.
+
+\result{Constant cut without a finite leading coefficient.} If \(m\ge2,\ 2m>j-1\), any unimodular row of length \(m+2\) can be made elementary or given a constant last coordinate \(c\) with \(\dim B/c\le j-1\) when \(j>0\). If \(B\) is a local complete intersection we can take \(c\) regular, and, in dimension at least two, keep a prescribed regular nonunit \(p\) regular modulo \(c\).
+
+Here are details for the singular auxiliary rings. Reduce the row by elementary changes to \(f(0)=1,\ f\equiv1\bmod\mathfrak m_B\) in the first entry, using the residue polynomial ring and reciprocal scaling. If it was already \(e\) modulo an extended proper ideal, the scaling preserves this. Exclude a unit head. Set
+\[
+ L=B[Y]/(Y^l f(1/Y)),\qquad l=\deg f,\qquad L[1/Y]=B[T]/f .
+\]
+The algebra \(L\) is finite free local and \(Y\) is nilpotent on its closed fibre. Write the remaining coordinates \(w_1,\ldots,w_m,k\). In \(L[1/Y]\) put
+\[
+ h_i=w_i+(\lambda_i+\mu_iY)k,\qquad C=L[1/Y]/(h_1,\ldots,h_m).
+\]
+The incidence for an affine point as the \(2m\) parameters vary has dimension at most \(j-1+m\). For an affine fibre of length at least two it has dimension at most \(j-1\) by the monic-divisor argument of \S\,3 with \(Y\) invertible. We must also avoid an affine point paired with a boundary point in the closure above the same base prime.
+
+Take the projective closure of the graph of \([w_1:\cdots:w_m:k]\) over \(\operatorname{Spec}L\) from the open \(Y\ne0\). Its boundary has dimension at most \(j-1\) because the reduced components are birational over their images, of dimension at most \(j\) by the dimension formula, and the boundary misses their generic points. A boundary specialization of the cut has a graph lift by properness. There the equations are \(W_i+\lambda_i K=0\), so \(K\ne0\) and all the \(\lambda_i\) are determined. The affine point has finitely many choices geometrically and determines all \(\mu_i\), as \(Yk\) is invertible there. This incidence also has dimension at most \(j-1\).
+
+Specialize one parameter at a time in \(B\). Each incidence includes an affine point, so no contraction at which a value has to be avoided is the maximal ideal. Take powers of an element of \(\mathfrak m_B\) avoiding the finitely many contractions. The positive powers are distinct in every such residue field. The two bad incidences disappear and \(\dim C\le j-1-m\). If the cut is empty we are done. Otherwise put \(L_0=\operatorname{im}(L\to C)\). At every affine base point the full fibre of \(L_0\) has length one. By Nakayama the annihilator in \(B\) of \(L_0/\operatorname{im} B\) extends to an ideal containing a power of \(Y\), since every prime containing the extended ideal lies in \(Y=0\). Thus \(Y^N L_0\subset\operatorname{im} B\) for some \(N\). Clearing negative powers and increasing \(N\) gives \(Y^Nk=c\) in \(C\), with \(c\in\mathfrak m_B\), using \(Y^l\in\mathfrak m_B L_0\).
+
+For \(J=\ker(B\to C)\), \(\dim B/J=\dim L_0\le j-m\). In fact \(Y\) is regular on \(L_0\) and inverting it lowers dimension by one on each positive-dimensional local domain component, by the parameter argument of \S\,3. Vary \(c\) in \(c+J\) to avoid the minimal primes of dimension \(j\). In the complete-intersection case we can avoid all associated primes of \(B\) or of \(B/p\), since their heights are at most one and \(J\) has height at least two. Implement the change modulo \(f\) by scaling \(k\) by \(Y^N\) against the inverse on \(h_1\), adding multiples of the \(h_i\) and lifting as before. When a congruence is required in the intermediate slots, carry out the changes to \(w_i\) before the scaling, then clear those slots modulo the prescribed ideal using \(f\). This last clearing changes nothing modulo \(f\).
+
+\section{Alternating matrices and the two upper row lengths}
+
+For \(v=(a,b,c)\) with \(ax+by+cz=1\), use the Suslin--Vaserstein matrix \cite{SV}
+\[
+ M(v)=\begin{pmatrix}
+ 0&a&b&c\\-a&0&z&-y\\-b&-z&0&x\\-c&y&-x&0
+ \end{pmatrix},\qquad F(v)=[M(v)]\in \mathrm{SK}_1 .
+\]
+The Pfaffian is 1. Changing the dual changes the lower block by a wedge with \(v\), by exactness of the split Koszul complex. It is realized by adding multiples of the first basis vector to the other vectors, so \(F\) is independent of the dual.
+
+\result{Power formula.} For any unimodular triple over a commutative ring,
+\[
+                         F(P_k v)=kF(v). \tag{6}\label{eq:6}
+\]
+For clarity, for a regular element \(b\), lift an invertible matrix and its inverse modulo \(b\) to \(X,Y\). The rule
+\[
+ \tau_b([X\bmod b])=
+ \left[\begin{pmatrix}X&bI\\ (YX-I)/b&Y\end{pmatrix}\right]
+\]
+defines a homomorphism \(K_1(B/b)\to \mathrm{SK}_1(B)\), using \(B\) here for the ring in question. The determinant is 1 after inverting \(b\), hence before. Lift changes are elementary block operations. Direct sums add, invertibly liftable matrices give zero by choosing inverse lifts, and a matrix summed with its inverse is elementary. Likewise a matrix times an elementary matrix summed with the original inverse is elementary. These facts give elementary invariance and the homomorphism by stabilization. In size one this proves multiplicativity of the stable class of a determinant-one completion of \((u,b)\) in \(u\bmod b\).
+
+Cycle the triple into \((b,f,g)\) with \(bz+fx+gy=1\). Then \(F(b,f,g)\) is \(\tau_b\) of the reduction of the matrix with rows \((f,g),(-y,x)\). Indeed negate coordinate two on both sides of the alternating matrix, exchange the two column blocks, and multiply its second block row on the left and its second block column on the right by \(J_2\). This gives the displayed block matrix with \(Y=\operatorname{adj} X\). The two sign changes cancel in stable \(K_1\). Use multiplicativity for the pair \((f,g)\) modulo \(b\). This calculation can first be made on the integral universal triple with a dual, where \(b\) and then \(g\bmod b\) are regular by the defining primitive linear relation. Specializing removes all regularity restrictions. Even cyclic permutations of the triple preserve the class by congruence.
+
+\result{Two facts about polynomial \(K_1\).} Write \(\mathrm{NK}_1(B)\) for the kernel of evaluation at zero. For \(k>0\) a unit in \(B\), this group is uniquely \(k\)-divisible. Moreover, if a based matrix represents \(\alpha\), a representative of \(\alpha/k\) can be obtained as a product of integral powers of substitutions of that same matrix, in the same size. To see this, stabilize a based polynomial matrix to \(I+TN\), \(N^{m+1}=0\), by elementary operations. Eliminate each highest term \(T^l U\), \(l\ge2\), by using diagonal blocks the lower part and \(I\), with off-diagonal blocks \(TI,-T^{l-1}U\). In degree one the polynomial inverse implies nilpotence.
+
+Take \(L=k^t\) large enough for \(k\mid\binom Li\) for \(1\le i\le m\), using \(i\binom Li=L\binom{L-1}{i-1}\). With
+\[
+ n_j=k^{-1}\sum_{i=j}^m(-1)^{i-j}\binom Li\binom ij
+\]
+Newton interpolation gives \(k\sum n_j(j/L)^a=1\) for \(1\le a\le m\). Taking formal logarithms over \(\mathbb Q\) and descending coefficientwise gives
+\[
+        \prod_{j=1}^m(1+(j/L)Z)^{k n_j}=1+Z
+          \quad\bmod Z^{m+1}\quad\text{over }\mathbb Z[1/k].
+\]
+Substitute \(TN\) and then use the original substituted matrices in the abelian stable group. If \(k\alpha=0\), all substituted classes are killed by \(k\), so the same identity proves injectivity.
+
+Second, if \(p\) is regular on \(B\), every element \(\alpha\) of the kernel of
+\[
+                   \mathrm{NK}_1(B)\longrightarrow \mathrm{NK}_1(B[1/p]) \tag{7}\label{eq:7}
+\]
+is killed by some power of \(p\). After stabilization the based representative is elementary over \(B[1/p][T]\). Suslin dilation gives the zero class after \(T\mapsto PT,\ P=p^u\). Use the previous linearization and set
+\[
+ h=um+v_p(m!),\qquad
+ b_j=p^h\sum_{i=j}^m(-1)^{i-j}\binom{1/P}{i}\binom ij .
+\]
+These are integers. At primes other than \(p\) count factors \(1-Pd\) divisible by each prime power among \(0\le d<i\). The count is at least its floor in the factorial valuation formula. At \(p\) the exponent \(h\) clears all denominators. Interpolation now gives \(\sum b_j(Pj)^a=p^h\) for \(1\le a\le m\), whence
+\[
+              (1+Z)^{p^h}=\prod_{j=1}^m(1+Pj Z)^{b_j}
+                              \pmod {Z^{m+1}}\quad\text{over }\mathbb Z .
+\]
+The right side vanishes additively in \(K_1\) on substituting \(TN\), as claimed.
+
+\result{Comparison.} Suppose \(B\) local, \(2\in B^\times\). Pfaffian-one alternating polynomial matrices with equal stable linear classes are congruent after adding standard planes by a stably elementary change of basis. Normalize the constant forms by elementary congruence over the local ring. To remove \(T^l(U-U^t)\), use
+\[
+ K=\begin{pmatrix}0&I\\-I&0\end{pmatrix},\quad L=(TI,\ T^{l-1}U),\qquad
+ \begin{pmatrix}M_{\rm low}&L\\-L^t&K\end{pmatrix}.
+\]
+The elementary Schur congruence gives \(M_{\rm low}+LK^{-1}L^t\) beside \(K\), using paired order for the latter. Iterate to \(J(I+TN)\), with \(N\) nilpotent and \(N^tJ=JN\). The finite square root \(Q=(I+TN)^{1/2}\) exists by recursion with division by 2 and satisfies \(Q^tJQ=J(I+TN)\). The Pfaffian gives \(\det Q=1\), and \(2[Q]=[M]\). Equality of the two square-root classes follows from absence of 2-torsion in \(\mathrm{NK}_1(B)\). The constant determinant-one matrices involved are elementary. Comparing the two congruences proves the assertion.
+
+For \(k\) even and invertible, take a size-four representative \(G\) of \(F(v)/(2k)\) by the same-size formula above, first normalizing \(M(v)\) at zero. Read \(w\) from the first row of \(G^t J_4 G\) after the initial zero. Then
+\[
+                     F(P_k w)=k([G^t]+[G])=F(v) . \tag{8}\label{eq:8}
+\]
+Transposition acts additively on stable classes and fixes \([M(v)]\). If \(v=e\) modulo an extended ideal, choose a dual reducing to \(e^t\) by the formula in \S\,4. Then \(G\) is based and the root \(w\) is \(e\) there. Suslin's factorial theorem completes \(P_k w\) in size three since \(2\mid k\), so its alternating matrix is standard up to isometry by the block sum of 1 and that completion and a change of dual.
+
+For \(\dim B\le4\), the comparison just proved shortens to size four and has trivial stable linear class. Indeed its target is standard, and in every even size at least six elementary transitivity holds over \(B[T]\). Align the image of an added plane in the target by the symplectic transport of \S\,4 and \eqref{eq:4}, with elementary linear class. Restrict to the remaining coordinates and repeat. This also works directly for comparison to \(J_4\) when \(F(v)=0\). For \(\dim B\le2\) the resulting matrix is elementary by stability. Elementary congruence in size four gives elementary equivalence of triples. Indeed, transformations on the last three vectors act by elementary operations, additions of the first to them leave the triple fixed, and adding a multiple of one of them to the first gives \(v(I+\lambda u r)\) with \(u\) the dual column and \(r\) a lower-block row satisfying \(ru=0\). Such a matrix is elementary by local-global with a variable scalar, since \(u\) can locally be taken to a coordinate column.
+
+\result{One plane in the comparison.} In fact the size-four isometry \(C\) just obtained may be chosen with
+\[
+                         \operatorname{diag}(1,C)\in E_5 .
+\]
+Here the target of \(C^t M C\) must be isometric to \(J_4\), as it is in \eqref{eq:8}. The fact that the change of basis can be modified by a target isometry is essential.
+
+First work with any ring \(D_0\) and \(C\in\mathrm{SL}_4(D_0)\) for which \(E=\operatorname{diag}(I_2,C)\in E_6(D_0)\). Write a word for \(E\) and replace all coefficients in the word by independent variables over \(\mathbb Z\), obtaining \(\mathcal E\). By \eqref{eq:4} and elementary transport there is a symplectic \(\mathcal S\) over this polynomial ring with \(e\mathcal E=e\mathcal S\). Thus \(\mathcal E\mathcal S^{-1}\) fixes \(e\), and the lower right five-block has determinant one. It is elementary by Suslin's Corollary~6.5 \cite{Suslin} over \(\mathbb Z\). The use of the universal word avoids any polynomial invariance hypothesis on \(D_0\).
+
+Specialize. Now \(S\) fixes \(e\), as \(E\) does. Its block below the first row and to the right of the first column is of the form
+\[
+                   \begin{pmatrix}1&*\\0&W\end{pmatrix},
+                             \quad W\in\mathrm{Sp}_4(D_0).
+\]
+This follows by pairing each row with \(e\) and then pairing the last four rows with one another. Reading the lower block of \(ES^{-1}\) and clearing its upper right entries gives \(\operatorname{diag}(1,CW^{-1})\in E_5\). For a general standardizable target \(N=P^t J_4 P\), apply this calculation to \(PCP^{-1}\), using normality of elementary subgroups in sizes at least three. Upon conjugating back, the right multiplier \(P^{-1}W^{-1}P\) preserves \(N\). When \(\dim B\le4\), stability in size six gives the needed hypothesis on the stably elementary \(C\) over \(B[T]\). This proves the assertion.
+
+\result{Appending a coordinate.} For \(A_0=B[T]\) and any \(H\in A_0\), a congruence of the alternating matrices of triples modulo \(H\) that lifts as a matrix in \(\mathrm{SL}_4(A_0)\) gives elementary equivalence after appending \(H\). For a lift \(L\), take a polynomial path from \(I\) to \(L\) using an elementary word for \(L(0)\) scaled from zero, followed by \(L(0)^{-1}L(ZT)\). Congruence by this path on an alternating lift of the original form gives a path of triples with \(H\) appended. On the open of \(H\) the row has a unit, and on the open of the Pfaffian the triple is unimodular so the last slot is redundant. These are principal opens of the coefficient ring \(A_0\) for the path variable, since a determinant-one congruence keeps the Pfaffian fixed. These opens cover, because the Pfaffian is 1 modulo \(H\). Use \S\,4 and correct arbitrary endpoint lifts by \(H\). In particular the same operation can be used to prescribe just the reduction modulo an ideal containing \(H\), provided a matrix lifts and one starts with a dual modulo \(H\).
+
+\result{Consequences for the auxiliary rings.} By the factorial theorem \cite{factorial}, an \(n\)-row of the form \(P_{(n-1)!}w\) admits a linear completion. In each of the next assertions a root of order \(k\) means elementary equivalence to a row \(P_k(w)\), with positive even \(k\) a unit in the ring. We only need the following sizes.
+
+\begin{enumerate}
+\item In length \(j+1\), \(j\ge2\), there are roots of every such order. Make strict constant cuts of \S\,4 until a triple remains over dimension at most two. At coefficient dimension bound \(i\ge3\) the number of movable slots is \(i-1\). Use \eqref{eq:8} and the elementary triple comparison. Lift back through the constants. In particular all such rows complete linearly for \(j!\) invertible.
+\item In length \(j\ge4\), with \(4!\) invertible, cut until length four in dimension at most four. The number of movable slots is \(i-2\) at length \(i>4\). Cut once more to a triple in dimension at most three. The size-four comparison of \eqref{eq:8} lifts through the last constant by \eqref{eq:5}, since length five completes on the four-dimensional double by part 1, and the longer lengths are elementary. Append the constant and lift the earlier operations. This gives all the stated roots. For linear completion by the factorial theorem also assume \((j-1)!\) invertible.
+\item In length four with a regular nonunit constant over dimension five, with \(4!\) invertible, use \eqref{eq:8} over the four-dimensional quotient. The one-plane calculation makes the congruence elementary after adding just one coordinate. In \eqref{eq:5} it therefore suffices to complete rows of length five on the five-dimensional double. Part~2 does this with \(4!\) invertible. This again gives all the stated roots.
+\end{enumerate}
+
+For smaller actual dimensions in these inductions one can use the same bounds, stopping immediately if a slot is redundant or the stable range applies. In each lifting of a powered triple choose lifts of the root first, then take the power and correct by the appended constants. If the first three entries are standard modulo an extended proper ideal at the triple step, lifts of the root triple can be made standard modulo that ideal. For each appended slot \(c_i\) replace it by \(c_i(1-x^k)\) by an elementary operation on the powered row, where \(x\) is the lifted first coordinate. The entire root is now standard modulo the ideal. If a shortened row was already elementary, lift its reduction, correct by the appended entries and clear those entries with the first unit coordinate. One can then take the root to be the unit row. This explains the relative form of the three assertions. Odd unit orders, when needed, follow by first using twice the order.
+
+\section{Changing a power without changing the completion problem}
+
+We specify the field calculation because a frame of an arbitrary power does not give a frame of the original row. Write \(b_n=(n-1)!\), and let
+\[
+ Q_{2n-1,k}=\operatorname{Spec} k[X,Y]/(X Y^t-1)
+\]
+be the pointed quadric of a universal row and dual, pointed at \((e,e)\). Denote the punctured affine space of dimension \(n\) by \(U_n\).
+
+\result{Field frames.} Over \(\mathbb Q\) in every even size \(n\ge4\), and over \(\mathbb F_p\) in those sizes with \(p\ge5,\ p\nmid4b_n\), there is a based symplectic matrix on the quadric with first row \(P_{4b_n} X\). Its stable symplectic class is the hyperbolization of a determinant-one matrix on the integral quadric, base changed to the field. For the linear group in any size \(n\ge4\) use Suslin's integral matrix \cite{factorial} with first row \(P_{b_n}X\).
+
+We recall the justification for the symplectic assertion. We use the following published results in unstable motivic homotopy theory, only over the indicated fields.
+
+\begin{itemize}
+\item Projection to the first row is an affine-space bundle \(Q_{2n-1}\to U_n\), and \(U_n\simeq S_s^{n-1}\wedge\mathbb G_m^{\wedge n}\). Morel's connectivity, contraction and degree results \cite{Morel,HK} identify pointed endomorphisms with \(\mathrm{GW}(k)\). The power in one coordinate has degree \(l\mathbb H\) for exponent \(2l\) and \(\langle1\rangle+l\mathbb H\) for exponent \(2l+1\), with \(\mathbb H=\langle1,-1\rangle\), by the antidiagonal local degree form \cite{KW}. Here the even powers used over the finite field are prime to \(p\). The space \(U_r\) is \((r-2)\)-connected with first nonzero homotopy sheaf \(\mathbf K_r^{MW}\) for \(r\ge3\).
+\item The split linear and symplectic group towers have fibre sequences \(\mathrm{SL}_{r-1}\to\mathrm{SL}_r\to U_r\) and \(\mathrm{Sp}_{r-2}\to\mathrm{Sp}_r\to U_r\) up to the affine bundles giving the row with its partner \cite{AFsphere,AFthree}. These follow from Nisnevich local splitting of the homogeneous spaces and affine homotopy invariance of torsors for the indicated split isotropic groups. We use the affine representability theorems of Asok--Hoyois--Wendt, including the arbitrary-field version. Over smooth affine sources actual maps represent unpointed classes and equality is realized by chains of polynomial homotopies. The same results give homotopy invariance of symplectic torsors, including the complementary group \(\mathrm{Sp}_2\). Stavrova's theorem \cite[Theorem~1.1]{Stavrova} gives invariance of the matrix class modulo elementary symplectic matrices in sizes at least four. For the finite-field presentation input see also Hogadi--Kulkarni. More precisely the classifying-space fibre sequence for \(H\subset G\) and the two path fibrations survive localization by \cite[Theorem~2.2.5]{AHW2}, since \cite[Theorem~2.4]{AHW3} applies to both torsor functors. Looping gives the group tower. For maps use \cite[Theorem~2.4.2]{AHW2} and \cite[Theorem~2.6]{AHW3}, with \(G=(G\times G)/G\) for the diagonal subgroup or \(Q_{2n-1}=\mathrm{SL}_n/\mathrm{SL}_{n-1}\).
+\end{itemize}
+
+Take the integral determinant-one completion \(g\) of \(P_{b_n}X\), normalized at the base point by multiplication on the left. The pointed hyperbolization \(\operatorname{diag}(g,g^{-t})\), in split coordinates, descends in the pointed homotopy category to a map \(q:Q_{2n-1}\to\mathrm{Sp}_n\). Indeed \([Q_{2n-1},U_r]_*=0\) at every step \(r\ge n+2\), by connectivity and contraction.
+
+The rank of the degree of a first row is additive on pointed maps from this quadric to a matrix group. The group law from suspension agrees with pointwise multiplication, by interchange, and projection out of the group preserves the suspension law. On \(\mathrm{SL}_n\) this integer vanishes on the kernel of stabilization. In the linear tower the possible kernel comes from
+\[
+ [\Sigma_s Q_{2n-1},U_{n+1}]_*=
+             (\mathbf K_{n+1}^{MW})_{-n}(k)=K_1^{MW}(k),
+\]
+and all subsequent groups in this calculation vanish. Over the odd finite field \(K_1^{MW}(k)=k^\times\) since \(I^2(k)=0\), hence the image in \(\mathbb Z\) is zero. Over \(\mathbb Q\) extend scalars to \(\mathbb C\), where \(K_1^{MW}=\mathbb C^\times\) is divisible, and use preservation of rank.
+
+Consequently the first-row degree of \(q\) has rank \(2b_n\). Indeed the two blocks add after linear stabilization. Conjugating by a constant change of ordering does not affect the stable class, since an extra diagonal entry can correct its determinant. The rows \(x=eg,\ y=eg^{-t}\) have \(xy^t=1\). The path \((1-Z)x+ZyJ_n\) is unimodular since the pair has symplectic pairing 1. To point it, multiply on the right by a block sum of inverses of the matrix with rows
+\[
+                  (1-Z,Z),\quad (-1,1)+(1-2Z)(1-Z,Z).
+\]
+Its endpoints are \(I_2,J_2\), giving a pointed path from \(x\) to \(y\).
+
+Precompose \(q\) by the integral map with row \(P_2 X\) and dual \((Y_1^2,(1+X_1Y_1)Y_2,\ldots,(1+X_1Y_1)Y_n)\). Multiplication of its degree by \(\mathbb H\) gives \(2b_n\mathbb H\), exactly the degree of \(P_{4b_n} X\), since \(\alpha\mathbb H=\operatorname{rank}(\alpha)\mathbb H\). The stable symplectic class is still the hyperbolization of an integral matrix.
+
+Choose an actual group representative. Use affine representability on the quadric with a dual to connect its first row to the specified power. Along each polynomial row path choose a partner of pairing one. Its orthogonal complement is a symplectic bundle extended from the starting endpoint by homotopy invariance on this smooth affine algebra. Choose an isometry agreeing with the given basis at the initial endpoint (adjust inside the stabilizer of the first row if changing partners). This extends the frame along the path. The stable class is preserved. Normalize at the base point by a constant on the left, elementary symplectically over the field. This proves the field assertion.
+
+\result{Rational transport.} Fix \(n\ge4\) in the linear case, or \(n=4\) in the symplectic case. If
+\[
+                           k\equiv1\pmod{4b_n}, \tag{9}\label{eq:9}
+\]
+there is a matrix \(L_k\) on the rational quadric, based at the identity, in the corresponding group such that \(XL_k=P_k X\). Indeed write \(k=1+t j\) with \(j=b_n\) linearly and \(j=4b_n\) symplectically. For the based frame \(D\) of \(P_jX\), the row \(X\underbrace{D\cdots D}_{t\ \mathrm{factors}}\) has degree \(\langle1\rangle+(tj/2)\mathbb H\) by the pointed action and suspension law. This equals the degree of \(P_k X\). Transport along the resulting chain of polynomial paths using the complementary symplectic bundle as above, or the kernel in the linear case. For the kernel use the field-containing case of Bass--Quillen and adjust the determinant using the determinant orientation, which is constant along each path over the reduced algebra.
+
+To normalize the transporter, its value at the base point fixes \(e\). Lift the inverse of that value to a matrix fixing \(X\) and multiply on the left. In the linear case the stabilizer of \(e\) is generated by elementary transvections \(I+\lambda u v\) with \(eu=vu=0\), \(u\) a column, \(v\) a row. For each generator choose a constant row \(l\) with \(lu=1\), for \(u\ne0\). Set \(u'=u-Y^t(Xu)\) and \(v'=(lu')v-(vu')l\). Then \(Xu'=v'u'=0\) and the correct generator is recovered at the base point. In the symplectic case the stabilizer is generated by symplectic transvections with directions in \(e^\perp\). This follows by aligning the partner by \eqref{eq:4} and then using the symplectic group on the remaining plane. The cross shear comes from the transvection in direction \(e+w\) times the inverse transvections in directions \(e,w\) with the same scalar, for \(w\) in that plane. Project each constant direction to \(X^\perp\) along a universal partner. At the base point it is unchanged.
+
+Let \(B\) be local of mixed characteristic with \(p\) regular. For a row over \(B[T]\) elementary modulo \(p\), \eqref{eq:9} therefore preserves completability \emph{in both directions}. In fact for a given \(k\), take \(h\) bounding the \(p\)-denominators of polynomial representatives of \(L_k\). By lifting elementary operations, first modulo \(p\) and then over the nilpotent thickening modulo \(p^h\), arrange \(u\equiv e\bmod p^h\). Choose the dual congruent to \(e^t\) too. Subtracting the base-point value term by term makes evaluation of \(L_k\) integral. All identities hold by injectivity into \(B[1/p][T]\). Undo the preliminary operations by \S\,4, including the assertion there for powered rows. The same evaluation completes \(P_{4b_n}(u)\) symplectically for even \(n\ge4\) when \(u\) is elementary modulo \(p\). Only finite precision is involved.
+
+
+\subsection{An integral symplectic frame on the quadric}
+
+The following construction also explains why an integral lift of a \emph{specified elementary symplectic word after stabilization} is unnecessary. We prove the assertion for every even \(n\ge4\). Write \(Q=Q_{2n-1,\mathbb Z}\). There is a single matrix
+\[
+               D_n\in\mathrm{Sp}_n(\mathbb Z[Q]). \tag{10}\label{eq:10}
+\]
+It is based at the identity and, for every prime \(p\ge5\) prime to \(4(n-1)!\), it satisfies
+\[
+              e\bar D_n\ \sim_{E_n}\ P_{4(n-1)!} X
+                        \quad\text{over }\mathbb F_p[Q]. \tag{11}\label{eq:11}
+\]
+The bar denotes reduction of the very same matrix. In particular one may specialize \eqref{eq:11} to arbitrary singular algebras over the field. We impose no condition on the higher rows of its reduction.
+
+\result{An integral connectivity calculation.} For a ring \(C\), let \(U_l(C)_\bullet\) be the simplicial set of unimodular rows on the polynomial simplices \(C[\Delta^i]=C[t_0,\ldots,t_i]/(\sum t_j-1)\). If \(l\ge n+2\), then
+\[
+                     \pi_0 U_l(\mathbb Z[Q])_\bullet=* . \tag{12}\label{eq:12}
+\]
+Here a component means a finite chain of polynomial row paths. We give details of both the descent and the dimension bound.
+
+On smooth affine schemes over \(\mathbb Z\), the simplicial set of pairs of a unimodular row and a dual column is, up to natural weak equivalence, the homotopy fibre of
+\[
+      \mathrm{Sing}\, B\mathbf{Vect}_{l-1}
+       \longrightarrow \mathrm{Sing}\, B\mathbf{Vect}_{l}
+\]
+over the standard free bundle. The map adds a marked line. Indeed in each degree the fibre groupoid consists of a bundle with a trivialization of its sum with the line. The resulting split inclusion and projection have contractible groupoids of realizations by taking the kernel. Over smooth affine schemes over \(\mathbb Z\), isomorphism classes of vector bundles in both ranks are invariant under polynomial extension by the unramified Bass--Quillen theorem \cite{Popescu,PopQ}. Thus the bisimplicial fibre square remains homotopy Cartesian on diagonals by \cite[Lemma~4.2.1]{AHW1}. By the same paper, Corollary~4.2.4 and Theorem~3.3.4(i), the two singular constructions compute Zariski descent on affine inputs, since vector bundles form a stack. Homotopy fibres commute with homotopy limits. Finally the projection from pairs to rows is a simplicial homotopy equivalence up to weak equivalence. Explicitly, a dual given on the boundary of a polynomial simplex extends, since the faces are coordinate hyperplanes in simplex coordinates and compatible polynomial data glue modulo their product. Lift the entries, then correct the pairing error by a chosen global dual times that error. This gives the lifting property for all boundaries. The polynomial gluing follows successively since on a new face the ideals of the old faces have intersection their product, by division by the distinct linear coordinate factors, including the unit ideal for an empty intersection of faces. Thus the row functor has the required descent on affine covers with affine intersections.
+
+Cover \(Q\) by the \(n\) opens \(X_i\ne0\). Each nonempty intersection has a polynomial and Laurent polynomial ring \(C\) over \(\mathbb Z\) as coordinate ring by eliminating one dual variable. On such an intersection \(U_l(C)_\bullet\) is Kan. In each degree the elementary group is transitive by Gubeladze's theorem on monoid rings \cite[Theorem~1.1]{Gub}. Thus this simplicial set is a simplicial group modulo a simplicial subgroup, which is Kan. For \(1\le i\le n-1\), represent a homotopy class by an \(i\)-simplex with all faces the base row. Pair it with the base row over the double of the polynomial simplex along its boundary. This is a unimodular row by the dual correction just used. The coefficient ring before adjoining the polynomial and Laurent variables is
+\[
+  \mathbb Z[\Delta^i]\times_{\mathbb Z[\Delta^i]/(t_0\cdots t_i)}
+         \mathbb Z[\Delta^i],
+\]
+finite over \(\mathbb Z[\Delta^i]\), of dimension \(i+1\). The same theorem applies since \(l\ge i+3\). Write an elementary completion of this pair and scale the elementary coefficients by a variable \(s\). Let the components be \(G(s),H(s)\). Then \(eH(s)^{-1}G(s)\) is a homotopy relative to all faces from the base row to the given simplex. This polynomial homotopy gives a simplicial nullhomotopy by restricting to the usual affine simplices of the prism \(\Delta^i\times\Delta^1\). Connectedness is the degree-zero transitivity. Hence the values on all intersections are \((n-1)\)-connected. The homotopy limit over the nonempty subsets of an \(n\)-element set is connected. Indeed the nerve of this intersection diagram has dimension \(n-1\), and in extending a path of coherent sections over a chain of length \(j\) the obstruction is in \(\pi_j\). Equivalently use the usual punctured-cube model of finite open-cover descent. This proves \eqref{eq:12}.
+
+\result{Removing the planes.} Start with the hyperbolic matrix of the integral Suslin completion \(g\) used above. It lies in size \(2n\). At each even size \(l\ge n+2\), \eqref{eq:12} joins its first row to \(e\). These paths transport symplectic bases over the integral quadric. Here are the details of that assertion. On a polynomial path of unimodular vectors, choose a symplectic partner and consider the orthogonal complement. Locally over the coefficient ring it has a symplectic basis over the whole polynomial line. Indeed every projective over the localized polynomial ring is free by unramified Bass--Quillen, and this applies after each plane splitting. One can also arrange a given partner at a chosen endpoint by correcting any lift along the path using the pairing. On each principal patch there is therefore a symplectic matrix \(G(Z)\) completing the path. The matrix \(G(Z)^{-1}G(Z+X)\) becomes an integral symplectic transporter after \(X\mapsto s^N X\) for a sufficiently high power of the patch denominator \(s\), simply by clearing denominators in the nonconstant terms. All rings here inject on localization. Telescope as in \S\,4. This gives a chain of symplectic matrices starting at the identity transporting the first row to \(e\). The partner can then be aligned by \eqref{eq:4}, which also has a path from the identity. Restrict to the remaining planes and repeat. None of these changes affects the stable linear class, by regular homotopy invariance. In particular this construction does not require an unstable symplectic stability theorem over a ramified ring.
+
+The resulting size-\(n\) integral matrix \(q\) has stable linear class equal to the initial hyperbolization. Make it based by a constant symplectic change. Over each indicated finite field this gives exactly the rank computation in \S\,6. In using stable linear classes here, equality after elementary stabilization gives the same pointed homotopy class after stabilization, by contracting the word and correcting its value at the point. Precompose \(q\) with the integral squaring map on the quadric used in \S\,6 to obtain \(D_n\). The first row over the field has the degree of \(P_{4b_n}X\). The field argument gives a chain of polynomial rows on the smooth quadric joining the two. To get \emph{elementary} equivalence, transport the frame along this chain, using the same local basis argument over the field. Each transporter is based on a polynomial variable and is elementary linearly by Stavrova's theorem on the smooth field algebra. This proves \eqref{eq:11}. We use the integral matrix only through this statement.
+
+\section{From a linear entry to a constant}
+
+Let \(B\) be the five-dimensional local complete intersection left by \S\,3, \(p\ge5\), \(p,a,b\) regular, \(S=B/(a,b)\) regular after inverting \(p\). For the proof of Theorem~I take \(D=5,\ n=4\). The same step works in original length \(n=D-1\) after earlier constant cuts provided \(p\nmid4(D-2)!\). In all cases start this step after elementary reduction modulo \(p\). Use a row
+\[
+                (v,H)=(f,g,h,a+bT),\qquad v\equiv e\bmod p.
+\]
+Write \(B^\sharp=B\times_{B/p}B\simeq B[Z]/(Z(Z-p))\), and similarly \(S^\sharp\). The sequence \(a,b\) stays regular on the finite free algebra \(B^\sharp\), and \(B^\sharp/(a,b)=S^\sharp\) because \(p\) stays regular on \(S\). The triple \(\bar v\) on \(S[T]\) is unimodular. Pair it with \(e\) and consider
+\[
+                       \alpha=F((\bar v,e))\in \mathrm{NK}_1(S^\sharp).
+\]
+After inversion of \(p\) the double splits into two regular rings, so \(\alpha\) vanishes by homotopy invariance. By \eqref{eq:7} it is killed by \(p^h\) for some \(h\). Choose \(k=p^l,\ l\ge h\), satisfying \eqref{eq:9} for the \emph{original} length \(n=D-1\). This is possible since \(p\) is prime to \(4(D-2)!\), including \(5^2\equiv1\bmod24\) when \(D=5\). By \eqref{eq:6} the paired triple for \(P_k v\) has zero stable linear class.
+
+The power can be applied to the current length-\(n\) representative over the original ring before continuing on the quotient. Indeed the earlier constant slots and \(H\) can first be taken exact. Although some need not vanish modulo \(p\), the head is 1 modulo \(p\), so the row is elementary there. Its first three positions reduce to \(v\) modulo the appended constants. Apply \S\,6 in length \(n\) to the current row. The other coordinates stay unchanged. This avoids having to lift a rational transporter from the five-dimensional coefficient quotient. All subsequent changes on the four-row will be elementary and hence lift through those earlier constants.
+
+Rename the powered triple \(v\). By the size-four comparison of \S\,5 the paired matrix over \(S^\sharp[T]\) is taken to \(J_4\) by a stably elementary congruence \(C\). Its second projection \(C_2\) preserves \(J_4\), so right multiply \(C\) by the diagonal image of \(C_2^{-1}\). The second projection is now the identity and the class is still stably elementary. Lift to \((L_1,L_2)\) on \(B^\sharp[T]\) by \eqref{eq:5} along \((a,b)\). Indeed \(S^\sharp\) has dimension three, so one stabilization suffices by \S\,4. The further double is finite local of dimension five and length five completes linearly there by \S\,5, part 2. Then
+\[
+                       L=L_1L_2^{-1}\in\mathrm{SL}_4(B[T])
+\]
+is the identity modulo \(p\) and reduces to the required first component over \(S[T]\). Here the entire second matrix reduces to the identity. This is a different normalization from \eqref{eq:5}.
+
+Take a dual to \(v\) modulo \(H\) reducing to \(e^t\) modulo \(p\) by the formula in \S\,4, and lift the entries retaining that congruence. Use this dual in the comparison on \(S[T]\). Apply the appending argument of \S\,5 to the lifted alternating matrix and \(L\). The new triple is exactly \(e\) modulo \((a,b)\), and still \(e\) modulo \(p\). In particular its first entry belongs to
+\[
+                 1+\big((p)\cap(a,b)\big)=1+p(a,b)
+\]
+where the intersection is of ideals, by \(p\)-regularity on \(S\). Subtracting \(pV H\) from \(1+p(aV+bW)\) makes the head
+\[
+                              f_1=1+pb(W-TV).
+\]
+On \(B[T]/f_1\) the element \(b\) is a unit. Modulo \(f_1,H\) one has \(bT=-a\). If the quotient is zero there is a redundant slot. Otherwise write the middle slots as \(g,h\). First change \(g\) to \(g+\lambda h+\mu f_1\). For each minimal prime \(P\) of \(B\), \(b\) is nonzero modulo \(P\), since the regular sequence in the local Cohen--Macaulay ring can be permuted. In the fraction field of \(B/P\) evaluate at \(T=-a/b\). If \(g,h\) both vanish there, \(f_1\) does not, by unimodularity. Thus the changed value is nonzero for simultaneous suitable integers \(\lambda,\mu\), by avoidance of finitely many proper affine conditions in characteristic zero (\(p\) is regular).
+
+Use reciprocal scaling by \(b^M,b^{-M}\) on the middle slots modulo \(f_1\), with \(M\) at least the degree of the changed slot \(\sum g_iT^i\). Its new value modulo \(f_1,H\) is
+\[
+                       c=\sum_i g_i(-a)^i b^{M-i}\in B .
+\]
+Lift the elementary word and correct the slot by \(f_1,H\). This constant is nonzero modulo every minimal prime, hence regular. A unit gives an elementary row. Otherwise move it to the last position by a signed elementary exchange, with the sign on another tail slot. Clear the two other nonconstant tail slots modulo \(p\) by \(f_1\).
+
+We have reached the constant case of \S\,5, part 3, with the triple standard modulo \(p\). In the linear problem use exponent \(b_n\), lift the root through the earlier constant slots, and apply Suslin's theorem in length \(n\). In the symplectic problem \(D=5,\ n=4\). Take exponent 24 with root standard modulo \(p\), and use the rational symplectic frame of \S\,6. This completes the original unpowered row in each stated case. In particular a four-row in dimension five that is elementary modulo \(5\) starts directly with Corollary~2.2 and \S\,3. The argument here and the rational four-frame give the relative assertion needed in \S\,8 without any six-frame on the double.
+
+\section{Removing a power in four entries and proving Theorem~I}
+
+\subsection{An identity without a group law}
+
+\result{Lemma~8.1.} Over a commutative ring, let \(u=(a,v)\) be a unimodular four-row, with \(v\) a triple. If \((a^m,v)\) is elementary for \(m>0\), then
+\[
+                        P_{1+jm}u\sim_E u\quad(j\ge0). \tag{13}\label{eq:13}
+\]
+For odd \(m\) one also has \((-a,v)\sim_E(a,v)\).
+
+\par\smallskip\noindent\emph{Proof.}\enspace Two observations about triples will be used. Over any quotient, a change \(v\mapsto vB\) with \(\operatorname{diag}(1,B)\in E_4\) induces an elementary change of triple, by the elementary congruence calculation of \S\,5 applied to \(M(v)\). Also a unimodular triple may be multiplied by the square of a unit \(w\) elementarily. Use the elementary diagonal with entries \(w^3,w^{-1},w^{-1},w^{-1}\) in the same congruence. Operations on a triple modulo the head lift to the four-row.
+
+Put \(x=a^m\), choose \(G\in E_4\) with \((x,v)G=e\), and put \(eG=(d,r)\). Then
+\[
+            (r)=(v),\qquad xd\equiv1\pmod{(v)}.
+\]
+Indeed \((0,v)G=e-x(d,r)\), so \(xr\in(v)\) and \(xd=1\bmod(v)\). The reverse inclusion follows by using \(G^{-1}\). We may change \(d\) by any element of \((r)\) by a right lower shear fixing \(e\). Modulo \(a\), the matrix \(G\) sends \((0,v)\) to \(e\). There is an elementary right transformation sending \(e\) to \(-(0,r)\) and \((0,r)\) to \(e+d(0,r)\). Use the matrix with rows \((0,-1),(1,d)\) on this split plane. Shears on the plane are elementary via \(r\) and any dual, acting identically on the complementary summand. The resulting product fixes \(e\). Clearing its first column below \(e\) shows that the lower block \(B\) has \(vB=-r\) and \(\operatorname{diag}(1,B)\in E_4\) modulo \(a\). Thus \(-r\sim_E v\) there.
+
+For a scalar \(t\) the exact identity is
+\[
+                   (x+t,v)G=(F,tr),\qquad F=1+dt.
+\]
+If \(d\) is a square modulo \(F\), it is a unit there and the right side is elementarily equivalent to \((F,-r)\) by square scaling. For even \(m\), choose \(d=y^m\) with \(ay=1\bmod(v)\), and take \(t=x(a-1)\). Now \(F\equiv a\bmod(r)\). Replace \(F\) by \(a\) and use \(-r\sim_E v\bmod a\). This gives \eqref{eq:13} for \(j=1\).
+
+For odd \(m\), use instead
+\[
+ t=x(-2+dx-a),\qquad
+ F=(1-dx)^2-d a^{m+1}.
+\]
+Here \(a\) is a unit modulo \(F\) since \(F\equiv1\bmod a\). Hence \(d=((1-dx)/a^{(m+1)/2})^2\bmod F\). Also \(F\equiv-a\bmod(r)\) and \(x+t\equiv-a^{m+1}\bmod(v)\). We have proved
+\[
+                    (-a^{m+1},v)\sim_E(-a,v).
+\]
+Conjugation by the diagonal changing one sign preserves the elementary group, and a signed coordinate vector is elementary. Thus the same hypothesis holds with \(-a\) in place of \(a\). The left side stays the same and the right side becomes \((a,v)\). This gives the asserted sign invariance. Changing the sign on both sides of the displayed equivalence gives \eqref{eq:13} for \(j=1\). Finally \(P_{jm}u\) is elementary for \(j>0\) by power transport in \S\,4. Apply the result with \(jm\). This proves the lemma. \hfill\(\square\)
+
+If every four-row in a set of rings is killed in this sense by some \(p\)-power, then \(P_k\) for \(p\nmid k\) acts bijectively on elementary orbits. For surjectivity choose \(l>0\) with \(kl\equiv1\bmod p^h\) for the given row. For injectivity use a common sufficiently large \(h\) for two representatives and apply \(P_l\) to the equality. This argument does not identify the orbit set with a group.
+
+\subsection{Normalizing the four-row}
+
+First let \(L\) be a local coefficient ring of characteristic \(p\ge5\), of dimension at most four, universally catenary and Noetherian as throughout \S\,4. Every unimodular four-row over \(L[T]\) has an elementary first-coordinate \(p\)-power. Indeed \S\,4 gives a constant cut leaving a triple over a quotient of dimension at most three. A class in \(\mathrm{NK}_1\) of any characteristic-\(p\) ring is killed by a power of \(p\), by the nilpotent linearization of \S\,5 and \((I+TN)^{p^h}=I+T^{p^h}N^{p^h}\). Thus by \eqref{eq:6} the powered triple has class zero. Compare its alternating matrix to \(J_4\) by \S\,5. The change of basis lifts by \eqref{eq:5} because length five on the double completes by \S\,5, part 1, and longer lengths are elementary. The appended row is elementary by \S\,5. The argument also works in smaller dimensions by the stable range. The designated coordinate can be kept in the triple, using elementary exchanges and the transport of powers.
+
+Take a four-row \(u\) over \(A\) with \(d=5\). Apply the assertion to \(L=R/p\) and choose \(m>0\) with \(24m\equiv1\bmod p^h\) for the resulting exponent. Evaluate \(D_4\) of \eqref{eq:11} at \(P_m u\) with a dual over \(A\), obtaining \(H\in\mathrm{Sp}_4(A)\). Then
+\[
+                  e\bar H\sim_E P_{24m}\bar u\sim_E\bar u.
+\]
+Choose \(\bar U\in E_4((R/p)[T])\) with \(\bar u\bar U=e\bar H\) and lift the word to \(U\in E_4(A)\). The order is
+\[
+                             u U H^{-1}\equiv e\pmod p. \tag{14}\label{eq:14}
+\]
+Both changes preserve symplectic completability, by \S\,4 for the first. Start afresh with this row in \S\,2. The finite cut of \S\,3 with \(m_{\mathrm{slots}}=2\) and \(r=2\) gives the linear entry. Section~7 applies since \(p\ge5\), including the choice \(p^{2l}\equiv1\bmod24\). It gives a symplectic completion of the original row. The only arithmetic used in \eqref{eq:14} is invertibility of 24, including when \(p=5\).
+
+\subsection{Cancelling down to rank two}
+
+We first remove free summands down to rank three. In dimension five, length five completes linearly by \S\,5, part 2, since \(4!\) is a unit. Length six is elementary by Appendix~A over the original regular local ring, hence symplectically completable by \S\,4. Above length six all rows are elementary by stable range.
+By homotopy invariance of \(K_0\) \cite{QuillenK} and locality every finite projective over \(R[T]\) is stably free, as one sees by adding a complement to the common projective in a group-completion identity. Each removal of a free line amounts to completing a row one longer than the desired kernel. This gives all ranks at least three in dimension five. Rank one also follows from the determinant.
+
+For the last cancellation we use planes. When \(d=5\), a rank-two projective has a perfect alternating form from a choice of determinant trivialization. After adding standard planes the underlying module becomes free. Normalize the Pfaffian to 1. The matrix then has zero stable linear class since \(\mathrm{SK}_1(R[T])=0\). The square-root argument of \S\,5 gives a stably standard form. Cancel planes down through size six by symplectic completion. In size six use Appendix~A and \S\,4. Cancel the final plane in size four by \eqref{eq:14} and \S\,7. Explicitly, complete the first vector of the plane being removed symplectically and align its partner by \eqref{eq:4}. The perpendicular quotient is then standard. This proves freeness of rank two.
+
+If \(\dim R<5\), adjoin \(5-\dim R\) indeterminates and localize at the ideal generated by them and \(\mathfrak m\). The new regular local ring has dimension five and specializes back to \(R\). Base change and specialize the resulting frame. This proves the uniform one-variable assertion, with the equal-characteristic case supplied by the field-containing theorem.
+
+Finally induct on the number of polynomial variables. For the first variable \(X\), invert all monics to form \(R(X)\). This regular ring has dimension at most \(\dim R\), because a prime in \(R[X]\) of higher height would be maximal over the closed point and would contain a lifted monic. At the local rings of \(R(X)\) apply the induction hypothesis to the other variables. Quillen patching \cite{Quillen} gives extension from their zero fibre, free by the one-variable result over \(R\). A basis and inverse descend after inverting a single monic in \(X\). Localize the coefficient ring of the other variables at each maximal ideal and apply Horrocks' monic inversion theorem \cite{Horrocks} in \(X\). Patch again in \(X\) and apply induction to the fibre \(X=0\). All steps preserve the rank. This proves the theorem.
+
+\section{The obstruction to lifting a size-four matrix}
+
+This section and the next one do not require that 2 or 3 be units. We first give the exact unstable lifting calculation. It handles mixed products by multiplying actual matrices.
+
+Let \(B\) be a Noetherian universally catenary local coefficient ring, let \(I\) be a proper ideal, and put
+\[
+ A_0=B[T],\quad C=(B/I)[T],\quad D=A_0\times_C A_0,\quad
+ U=\{G\in\mathrm{SL}_4(C):\operatorname{diag}(1,G)\in E_5(C)\}.
+\]
+Suppose \(B\) has dimension at most six, so the stable dimension of \(D\) is at most six by \S\,4. Here stable dimension means Bass stable rank minus one. We will also use the group law in length five on coefficient rings of dimension six. Write \(W_n=\operatorname{Um}_n/E_n\). In stable dimension at most \(2n-4\) we use van der Kallen's group theorem and formulas \cite[Lemma~3.5 and Theorem~4.1]{vdK}. Write \(\sigma\) for a single sign change and use additive notation.
+For a common tail \(v=(v_1,\ldots,v_{n-1})\), the formulas used, with \(ah\equiv1\bmod(v)\), are
+\[
+\begin{aligned}
+ [a,v]+[1-a,v]&=[a(1-a),v],\\
+ -[a,v]&=[-h,v]\quad(ah\equiv1\bmod (v)),\\
+ [a b^2,v]&=[a,v]+[b^2,v],\\
+ [a,v]+[b,v]&=[a(b+h)-1,(b+h)v_1,v_2,\ldots,v_{n-1}].
+\end{aligned}\tag{15}\label{eq:15}
+\]
+The sign operation is additive by putting the sign on a tail slot in
+the complementary relation. Two signs can be changed elementarily.
+To compute the square, take \(ah\equiv1\bmod(v)\). The third and second formulas of \eqref{eq:15} give
+\[
+  [-a,v]=[-ha^2,v]=[-h,v]+[a^2,v]=-[a,v]+[a^2,v].
+\]
+Thus \(P_2=1+\sigma\). Since \(\sigma^2=1\), iteration of the square formula gives, with \(D_2=1+\sigma\),
+\[
+ D_2^2=2D_2,\qquad P_{2l}=lD_2,\qquad P_{2l+1}=1+lD_2. \tag{16}\label{eq:16}
+\]
+A signed permutation with positive sign on the selected position
+allows any slot. These operations commute with base change.
+
+\subsection{Addition on disjoint branches}
+
+For this calculation abbreviate \(A=A_0\), \(E=D\). A congruence modulo \(I\) will mean modulo its polynomial extension.
+Suppose \(q=(a,v)\), \(r=(b,w)\) are unimodular over \(A\) and both
+reduce to \(e=e_1\) over \(C\). Then in \(W_5(E)\),
+\[
+ [(q,r)]=[(q,e)]+[(e,r)]. \tag{17}\label{eq:17}
+\]
+All the indicated pairs are unimodular since a dual \(z\) of \(q\)
+can be replaced by \(e^t+(1-a)z\), and similarly for \(r\).
+
+In the two summands make the tails identical, equal to \((v,w)\),
+by additions with coefficients supported on one side. The heads
+are \((a,1)\) and \((1,b)\). Choose
+\(a h+\sum v_i h_i=1\) with \(h=1\bmod I\) by the same dual
+adjustment. Apply the last formula of \eqref{eq:15} with inverse \((h,1)\).
+The left pair of entries produced, modulo \(v_2,v_3,v_4\), is
+\[
+ (a-v_1 h_1,(1+h)v_1).
+\]
+From \((a,v_1)\) this is the transvection
+\(I+v_1(h,h_1)^t(-h_1,h)\) modulo the retained entries. On the
+right the result is \((b,(1+b)w_1)\), obtained from \((b,w_1)\)
+by a shear. The two changes can be made separately on the double.
+For the transvection take the coefficient \((v_1,0)\) and diagonal
+lifts of the two vectors. Use the spare-position commutator, then
+clear errors with coefficients on the appropriate side. In detail
+the errors on the left are multiples of the \(v_i\) for \(i\ge2\).
+Choose all \(h_i\equiv0\bmod I\) in the dual adjustment above.
+Writing \(s=\sum_{i\ge2} v_i h_i\), the desired row minus the
+transvection result is \((-(1+v_1 h_1)s,v_1 h s)\). Thus the
+correction coefficients can be used on the left alone. The right shear
+uses \((0,w_1)\). This proves \eqref{eq:17} without requiring a strong product
+law on general tails.
+
+\subsection{The exact obstruction to a linear lift}
+
+By definition, \(\operatorname{diag}(1,G)\in E_5(C)\) for \(G\in U\).
+Continue with \(A=A_0,\ E=D\) from \S\,9.1. Lift its elementary word to \(T_G\in E_5(A)\). Consider the class
+\[
+ [(eT_G,e)]\quad\text{in }W_5(E).
+\]
+Different lifts differ on the right by an elementary matrix \(L\)
+reducing to the identity. The pair \((L,I)\) is a matrix on the
+double, but need not be elementary there. Consequently we specify
+the quotient needed for this definition.
+
+Let \(\mathcal L\) be the set of classes of linearly completable
+paired rows \((q,e)\) with \(q=e\bmod I\).
+If \((q,e)\) is completable, a completion consists of a pair
+\((U_1,U_2)\) equal modulo \(I\), with \(eU_1=q,\ eU_2=e\).
+Then \(U_2^{-1}U_1\equiv I\bmod I\) has first row \(q\).
+Conversely such a relative completion suffices. Adjust determinants
+on a later row if necessary.
+
+For any \(L\in E_5(A)\) with \(eL\equiv e\bmod I\), right
+multiplication by the diagonal \(L^{-1}\) and \eqref{eq:17} give
+\[
+ [(q L,e)]=[(q,e)]+[(e,eL^{-1})]
+           =[(q,e)]+[(eL,e)]. \tag{18}\label{eq:18}
+\]
+The final equality uses \(q=e\) in the first one. To avoid any
+stability assumption about arbitrary completions, we use \eqref{eq:18} on
+the subgroup defined by
+\[
+ \mathcal P=\{[(eL,e)]:L\in E_5(A),\ eL=e\bmod I\},\qquad
+ \mathcal L_0=\mathcal P\cap\mathcal L .
+\]
+Formula \eqref{eq:18} proves that \(\mathcal P\) is a group. If \(eL\)
+has a relative completion \(N\), then \(NL^{-1}\) fixes \(e\).
+For every \(q\) having a relative completion \(M\), the matrix
+\((NL^{-1}) M L\) is relative with first row \(qL\).
+For the inverse put \(F=NL^{-1}\). Then \(eF=e\) and
+\(F^{-1}L^{-1}\equiv I\bmod I\), with first row \(eL^{-1}\).
+Thus \(\mathcal L_0\) is a subgroup. Only this restricted assertion
+is needed.
+
+Define \(\beta(G)=[(eT_G,e)]+\mathcal L_0\) in
+\(\mathcal P/\mathcal L_0\). Formula \eqref{eq:18} gives independence of the lift and
+additivity under matrix products. The map kills \(E_4(C)\) by
+lifting in size four. It has the exact test
+\[
+ \beta(G)=0\quad\Longleftrightarrow\quad
+                   G\text{ lifts to }\mathrm{SL}_4(A). \tag{19}\label{eq:19}
+\]
+Indeed a relative completion \(N\) of \(eT_G\) makes
+\(T_G N^{-1}\) have first row \(e\) and the required reduction.
+Take the lower block. Conversely, with a lift \(G'\), the matrix
+\(\operatorname{diag}(1,G'^{-1})T_G\) is a relative completion.
+Completability is constant on elementary classes of the double,
+which justifies the use of classes in \eqref{eq:19}.
+
+If \(q,z^t\) are dual rows, interchanging their entries in the
+same position preserves duality. At one exchange the new entry is
+inverse to the old one modulo the other entries of the first row.
+Formula \eqref{eq:15} gives the operator \(-\sigma\) on its class. Five
+exchanges give \(-\sigma\) again. Applying this to the rows of
+\(T_G,T_G^{-t}\) paired with \(e\) gives
+\[
+                 \beta(G^t)=\sigma\beta(G). \tag{20}\label{eq:20}
+\]
+Here the sign operation preserves \(\mathcal P\) by this duality
+argument applied to any representative \(L\) (choose a lift with
+block diagonal reduction as described below), and preserves linear
+completability. To obtain block diagonal reduction if
+\(\bar L=((1,0),(b,U_0))\), multiply on the left by a lifted lower
+shear killing \(b\). This does not change \(eL\).
+
+In \eqref{eq:18}, diagonal elementary multiplication is used before \eqref{eq:17}. In particular the homomorphism \(\beta\) is defined on \(U\), without a commutativity assumption on the entire unstable group.
+
+Suppose every five-row on \(D\) becomes elementary under a sufficiently large \(P_{p^h}\), with the exponent allowed to depend on the row. For odd \(p\), \eqref{eq:16} shows that every class \(z\) satisfies \(z=\sigma z\) by subtracting its sign change from the vanishing relation. Hence \(p^h z=0\) for some \(h\). This applies in particular to \(\beta(G)\). At 2 it gives \(2^{h-1}(1+\sigma)\beta(G)=0\), which implies \(2^h\beta(G)=0\) whenever \(G^t=-G\) by \eqref{eq:20} and elementarity of \(-I_4\). Equation \eqref{eq:19} thus gives actual size-four lifts of these powers.
+
+\subsection{The square in unstable size four}
+
+Write \(m(v)\) for the class of \(M(v)\) in \(\mathrm{SL}_4/E_4\) and \(\theta(v)=m(v)^2\). These classes are independent of the dual and invariant under elementary changes by \S\,5 and elementary normality. We need formulas before stabilization.
+Write \(v=(a,b,h)\) with dual \((x,y,z)^t\). For the square formula replace column two of \(M(v)\) by itself minus
+\(x\) times column one plus \(h\) times column three minus \(b\)
+times column four. The second entry becomes 1. Clear and delete this
+pivot. The remaining first row is \((a^2,b-az,h+ay)\). Multiply
+its last two positions by \(I+a(y,z)^t(z,-y)\), then clear the errors
+\((-a^2xz,a^2xy)\) with the first slot. The transvection is elementary
+with a spare position by the upper and lower block commutator for
+\(I+uv\) when \(vu=0\). This gives \(G\in \mathrm{SL}_3(C)\) with first row
+\(P_2 v\) and, importantly,
+\[
+ [\operatorname{diag}(1,G)]=[M(v)]\quad\text{in }\mathrm{SL}_4(C)/E_4(C).
+ \tag{21}\label{eq:21}
+\]
+Move the pivot to the first place by a simultaneous signed exchange.
+Choose the signs so that the retained row and column keep their signs, negating the isolated pivot row and column together. Now \(\operatorname{diag}(1,G)^t J_4\operatorname{diag}(1,G)\) is an alternating matrix of the powered triple. Since \(-I_4\in E_4\) and \(M^t=-M\), \eqref{eq:21} gives
+\[
+                    m(P_2 v)=m(v)^2=\theta(v). \tag{22}\label{eq:22}
+\]
+
+We claim in addition that
+\[
+             \theta(P_kv)=\theta(v)^k\qquad(k\ge1). \tag{23}\label{eq:23}
+\]
+It suffices to multiply on heads \(a,d\) with \(d=1+a\lambda\), where \(\lambda\) is arbitrary. Indeed to multiply by a head \(a^i\) modulo \((b,h)\), use \(d=a^i+1-ax\), which is of this form and differs from \(a^i\) by a combination of \(b,h\). We prove the identity \(\theta(ad,b,h)=\theta(a,b,h)\theta(d,b,h)\) retaining the order of factors. The calculation on two opens is included to avoid a local-to-global assumption for an individual matrix.
+
+Work first over the universal ring
+\[
+ \Lambda=\mathbb Z[a,\lambda,b,h,x,y,z]/(a^2d^2x+by+hz-1).
+\]
+For a head \(j=a^2,d^2,a^2d^2\), choose the dual with common
+last coordinates \(y,z\) and first coordinate \(d^2x,a^2x,x\),
+respectively. Write the corresponding matrices as \(M_j\).
+Use the section over \(\mathbb Z[a,\lambda]\) given by \(b=y=1\),
+\(h=z=x=0\). For
+\(P=M_{a^2d^2}M_{d^2}^{-1}M_{a^2}^{-1}\), its section \(P_0\)
+is elementary, since all three triples have a unit slot there.
+On \(D(a)\), \(M_{a^2}\) is elementary too. Moreover
+\[
+ M_{a^2d^2}
+ =\operatorname{diag}(a^2I_2,I_2) M_{d^2}
+                   \operatorname{diag}(I_2,a^{-2}I_2).
+\]
+The two diagonal factors are respectively \(a\) and \(a^{-1}\)
+times the same elementary reciprocal scaling. Thus \(P\) is
+elementary on this patch. On \(D(d)\) the same computation with
+\(d\) shows that \(P\) is elementary there. Normality justifies
+the order of factors.
+
+We give the gluing detail since elementary matrices on a cover
+alone would be insufficient. Let \(P'=P P_0^{-1}\). On each patch
+join \(I\) to \(P'\) by an elementary polynomial path in \(s\),
+using a word and multiplying on the right by the inverse of its
+restriction to the section. The resulting paths \(A(s),B(s)\)
+are identity along the section. On the overlap \(D(ad)\), eliminate
+\(x\), obtaining the polynomial algebra in \(b,h,y,z\) over
+\(\mathbb Z[a,\lambda,1/(ad)]\). Contract these four coordinates linearly
+from the section to their current values with variable \(t\).
+The loop \(A(s)^{-1}B(s)\) becomes an elementary matrix \(L(s,t)\)
+equal to \(I\) at \(t=0\) and at both endpoints of \(s\).
+
+Split it by translation in \(t\). For large \(N\) take
+\(\alpha\in(d^N),\ \gamma\in(a^N)\) with \(\alpha+\gamma=1\).
+Then
+\[
+ L(s,1)=L(s,\alpha)\big(L(s,\alpha)^{-1}L(s,\alpha+\gamma)\big).
+\]
+The first factor extends elementarily to \(D(a)\) by dilation in
+\(t\) at \(d\). The second extends elementarily to \(D(d)\) by
+dilating the increment \(u\) in
+\(L(s,t)^{-1}L(s,t+u)\) at \(a\) before setting \(t=\alpha\).
+Both are based at both endpoints of \(s\), since these equalities
+hold on the overlap and the localizations inject there. Indeed
+\(\Lambda\) is a domain by primitivity of the linear polynomial
+in \(x\) over the factorial polynomial ring in the other variables.
+Multiply \(A\) by the first factor and \(B\) by the inverse of the
+second on the right. They now glue to a polynomial path from \(I\)
+to \(P'\), elementary on each of the two patches. Suslin local-global
+applied in \(s\) proves \(P'\) elementary. Any pair in the asserted identity admits
+a B\'ezout relation with head \(a^2d^2\), so specialization proves
+the lemma. No field hypothesis is involved.
+
+\subsection{Applying the obstruction at 2 and at odd primes}
+
+\result{Lemma~9.4.} Let \(p\) be the residue characteristic of \(B\). Suppose \(\dim B/I\le4\), and every five-row over \(D\) becomes elementary under some first-coordinate \(p\)-power. Let \(v\in\operatorname{Um}_3(C)\) have \(F(v)\) killed by some power of \(p\). Then for sufficiently large \(h\), \(P_{p^h}v\) lifts to a unimodular triple over \(A_0\). More precisely there is a liftable \(G\in\mathrm{SL}_4(C)\) for which \(M(P_{p^h}v)=G^tJ_4G\), with any prescribed dual. We treat the dimension-four endpoint at 2 separately below.
+
+By \eqref{eq:6}, replace \(v\) first by a \(p\)-powered triple with \(F=0\). For \(\dim B/I\le3\) all stably elementary size-four matrices over \(C\) belong to the domain \(U\) of \eqref{eq:19} by stability in size five. In this dimension range at 2, \(M(v)\) is skew and stably elementary. The conclusion of \S\,9.2 lifts \(M(v)^{2^s}\) for large \(s\). By iterating \eqref{eq:22} it lifts \(M(P_{2^s}v)\) as well, since elementary factors lift. Apply \eqref{eq:21} to lift the stabilized three-by-three completion of \(P_{2^{s+1}}v\). Congruence of \(J_4\) by the size-four lift gives the desired unimodular triple on deleting the initial zero from the first row. In particular no division by 2 was used.
+
+For odd \(p\), use the one-plane adjustment of \S\,5 on the isometry to \(J_4\) before inverting it. Thus even for \(\dim B/I=4\), \S\,5 provides a \(G\in U\) with \(M(v)=G^tJ_4G\), and the same holds with a matrix \(G_s\in U\) for \(P_{p^s}v\). In particular both alternating matrices belong to \(U\). By \eqref{eq:23}, \eqref{eq:19}, \eqref{eq:20} and sign invariance on the obstruction group,
+\[
+             4\beta(G_s)=\beta(M(P_{p^s}v)^2)
+                    = p^s\beta(M(v)^2)=0
+\]
+for large \(s\). As every element of this group has \(p\)-power order, \(\beta(G_s)=0\). Lift \(G_s\) by \eqref{eq:19}. In both cases one can prescribe the dual, because a change of dual is an elementary congruence and its elementary factor lifts. The inverse matrix lifts too, so the comparison can be used in either direction. With a single generator of \(I\) appended the row is elementary, by lifting the triple and correcting by that generator. With several generators we use the actual congruence in the appending argument of \S\,5.
+
+\result{The quotient of dimension four at 2.} The same conclusion holds here as well. Once \(F(v)=0\), \eqref{eq:21} gives \(M(P_2v)=C^tJ_4 C\) with \(C\) stably elementary, because the class of \(\operatorname{diag}(1,G)\) in \eqref{eq:21} is stably zero. Use the one-plane adjustment on \(C^{-1}\) with target \(J_4\), then invert. Its proof needs only \(\operatorname{diag}(I_2,C^{-1})\in E_6\), supplied by stability, and works without dividing by 2. Thus \(M(P_2v)\) belongs to \(U\). Apply \eqref{eq:19}, \eqref{eq:20}, \eqref{eq:22} and the pivot argument at 2 to this new triple. This is the additional square needed when the quotient has dimension four. Consequently Lemma~9.4 holds in full for \(\dim B/I\le4\), for every \(p\).
+
+\section{Special fibres and a two-branch calculation}
+
+\subsection{Powers on polynomial special fibres}
+
+Let \(L\) be a Noetherian universally catenary local ring of characteristic \(p\). We record several bounds with their precise lengths.
+
+\begin{itemize}
+\item For length \(n\ge3\) with \(\dim L\le n-1\), every row over \(L[T]\) becomes elementary under some \(P_{p^h}\). Cut by constants using \S\,4 until the coefficient dimension is at most two and the row is a triple. At length \(i\ge4\) the strict inequality is \(2(i-2)>i-2\). If an earlier elementary row occurs we are done. The stable class of the triple is killed by a \(p\)-power by the nilpotent argument of \S\,8.2. For odd \(p\), use \S\,5 and injective stability in size four. At 2 the matrix of the powered triple is elementary linearly by the same stability. Equation \eqref{eq:21} gives the further square with a completion elementary after one stabilization. The elementary congruence calculation of \S\,5 makes that triple elementary. Lift back through the constants.
+\item For \(n\ge4\) and \(\dim L\le n\), the same assertion holds. Cut until length four in dimension at most four, then once more to dimension at most three. Now Lemma~9.4 applies, because length five on the four-dimensional double is the preceding case. This proves the assertion even when the special fibre is singular or nonreduced.
+\item For every prime, suppose \(L\) is a local complete intersection of dimension five. The assertion holds also for length four. Here we need the extra argument below.
+\end{itemize}
+
+Write the four-row as \((f,w_1,w_2,k)\) with \(f(0)=1\) and \(f\equiv1\bmod\mathfrak m_L\) as in \S\,4. Use the reversed-coordinate ring there and the two cuts with coefficients \(\lambda_{i0}+\lambda_{i1}Y+\lambda_{i2}Y^2\). Write \(N=6\) for the number of parameters. The affine triple-root incidence has dimension at most \(4+N-6<N\) by the divisor scheme of \S\,3. The incidence of an affine point paired with a boundary point has dimension at most \(3+N-4<N\). In fact the graph boundary of \S\,4 is proper over the local base and has dimension at most four. All its closed points lie over the closed point, which an affine member of the pair excludes. Any chain on the remaining boundary therefore extends by one specialization. The graph point fixes both constant parameters and the affine point fixes both linear parameters. This proves the second bound. As in \S\,4 each excluded locus has an affine point, so positive-power specialization works also in finite residue characteristic. The cut algebra has dimension at most two, its projected closure has codimension at least two in \(L\), and over every affine base point the whole fibre of the closure has length at most two. Applying the annihilator argument of \S\,4 to the span of \(1,Y\) and multiplying by \(T\) gives the final entry \(H=a+bT\). Vary the two coefficients by the kernel of the projection to make them a regular sequence, by Cohen--Macaulayness and the height bound. The reciprocal scaling and lifting are as in \S\,3 with \(Y\) in place of \(p\).
+
+The triple over \(L/(a,b)\) has stable class killed by a \(p\)-power. Power the full row accordingly. Use Lemma~9.4 through \((a,b)\), increasing the power if necessary. The coefficient double is local of dimension five in characteristic \(p\), so its five-rows satisfy the second assertion above. Choose the dual on the quotient by \((a,b)\) by reducing a dual modulo \(H\). Lift the inverse congruence of the lemma and apply \S\,5 with \(H\) appended. The comparison need only be standard modulo \((a,b)\). Appending \(H\) gives a head in \(1+(a,b)\), made \(f_1=1+bZ\) by subtracting a multiple of \(H\). If \(f_1\) or the ideal \((f_1,H)\) is a unit the row is elementary. Otherwise on the quotient by \(f_1\) the element \(b\) is a unit. As in \S\,7 scale an intermediate slot by a sufficiently high power of \(b\) against the inverse on the other and set \(T=-a/b\) modulo \(H\). For regularity of the resulting constant choose the intermediate slot by avoidance in the fraction fields of the minimal components of \(L\). These fields are infinite, since each component has dimension five. One may use powers of a common element of the maximal ideal missing all minimal primes, choosing \(\lambda=t^N,\mu=t^{2N}\) to avoid the finitely many nonzero polynomials \(g+\lambda h+\mu f_1\) evaluated at \(-a/b\). This produces a regular constant. At the last cut the triple lies over a coefficient ring of dimension four. Use Lemma~9.4 in quotient dimension four, again using the second assertion above on the five-dimensional double. This yields the lift of a powered triple. Appending the constant proves the third assertion. At each further powering the earlier elementary transformations are allowed by \S\,4.
+
+Lemma~8.1 now applies to each of these four-row statements. In particular normalization \eqref{eq:14} holds for a regular local ring of dimension six and \(p\ge5\), since \(R/p\) is a five-dimensional hypersurface. No weak Mennicke group law in length four on this five-dimensional base was used.
+
+\subsection{Gluing along a regular generic intersection}
+
+Here is a useful class of auxiliary coefficient rings. Start with a quotient \(B_0\) of the regular local ring by equations chosen by \S\,3, with \(p\) regular, and a further proper quotient \(C_0\). Require that both rings after inverting \(p\) be regular, including after the base change to \(\widehat R[1/p]\) with independent defining differentials there. Empty generic strata are permitted. Take the double of \(B_0\) along \(C_0\). We also allow a further double along \(p\), or first doubling \(B_0,C_0\) along \(p\) and then taking the double of that quotient. In the latter case we assume the quotient map between the two doubles is onto. Each ring \(B\) so obtained is local, finite over \(B_0\) and \(p\)-torsion-free, since it embeds in a product of copies of \(B_0\). It need not be Cohen--Macaulay. On inverting \(p\) we have a disjoint union of single branches or two-branch fibre products of regular rings over regular quotients. We call these branches and their intersections the strata. We also use the case of just one branch.
+
+For such a generic fibre \(U=B[1/p]\), a based matrix in \(\mathrm{SL}_l(U[T])\), \(l\ge5\), lies in \(E_l(U[T])\). It suffices to check a fibre product \(U_1\times_V U_2\) with surjective maps. On both branches the claim holds by Stavrova \cite[Theorem~1.1]{Stavrova}. Lift the two elementary words to Steinberg words \(w_i\) in size \(l\), normalizing each to 1 at zero by right multiplication by the inverse of the constant word. The resulting images in \(\mathrm{St}_l(V[T])\) have the same elementary matrix. Their quotient belongs to the kernel
+\[
+                  K_2(A_{l-1},V[T])\longrightarrow K_2(A_{l-1},V)
+\]
+of evaluation, where \(K_2(A_{l-1},-)\) denotes the kernel from the linear Steinberg group to the elementary group. This evaluation kernel is trivial by Lavrenov--Sinchuk--Voronetsky \cite[Theorem~1.1]{LSV}, since \(l-1\ge4\) and \(V\) is regular containing a field. Therefore the \emph{words} agree in the Steinberg group. Lift the first word to the fibre product by lifting its coefficients on the second branch. The discrepancy on the second branch lies in the normal closure of the generators with entries in \(\ker(U_2[T]\to V[T])\), directly by the Steinberg presentation. Lift the conjugators to the fibre product and the middle generators with first coefficient zero. Multiplying in this order gives both words simultaneously. This proves the claim. In particular a based determinant-one matrix has trivial stable class. We never invoke invariance of unstable \(K_2\) on the singular union.
+
+For elementary reduction of an arbitrary unimodular row on the generic fibre we need its kernel to be free there. On a single regular branch this holds for the rows under consideration by the value at zero and field-containing Bass--Quillen. On a union we give an explicit check. Normalize the row at zero to \(e\) over the original local ring. Complete it on the two branches by determinant-one matrices based at the identity. Their quotient on the overlap, in the order \(G_1G_2^{-1}\), fixes \(e\). Its lower block is a based determinant-one matrix of size \(l-1\ge4\) on the regular intersection. By Stavrova it is elementary. The lower shear and that elementary block lift in the stabilizer of \(e\) on one branch, still based after constant correction. Thus the completions match. The preceding Steinberg argument makes this based completion elementary. The row is elementary over \(U[T]\).
+
+\subsection{Finite cuts on these rings}
+
+Here we need (i) two constant cuts starting at length five in coefficient dimension four, or (ii) a constant and a linear cut starting at length five in dimension six. In both cases we start with a row standard modulo \(p\). Normalize at zero and use \S\,2 with the elementary generic word just proved. The head is fixed thereafter. The point requiring care is that an intersection of codimension two can give a double of depth smaller than its dimension.
+
+At any stage take the cut algebra of \S\,3 with \(m\) intermediate entries. If it is nonempty it is finite over the current generic fibre. Choose the parameters by the same dimension estimate for lengths \(1\) and \(r+1\) on this fibre. At coefficient dimension bound \(j\) the cases \((j,m,r)\) are
+\[
+                  (4,3,1),\ (3,2,1),\ (6,3,1),\ (5,2,2).
+\]
+In each case \((r+1)m>j-1\). The common vanishing set of the interpolating coefficients of \eqref{eq:3} misses the entire projected cut on the generic fibre. Its kernel ideal \(J\) has quotient dimension at most \(j-m\). To see this without unmixedness, the image ring in the cut is local and \(p\)-torsion-free. Its localization at \(p\) has dimension at most \(j-1-m\) by finiteness of the cut over the generic base. Each minimal component of the image loses exactly one dimension upon inverting \(p\) by the parameter argument in \S\,3. Hence no component of dimension \(j\) is contained in \(V(J)\). For a single coefficient choose it in the required coset avoiding all such components, so its quotient has dimension at most \(j-1\). For two coefficients choose the first avoiding all dimension-\(j\) components and the second avoiding all dimension-\((j-1)\) components of the first cut. This is possible since \(m\ge2\). Also make the second coefficient \(b\) avoid the dimension-\(j\) components of the original base. One can use prime avoidance for a coset by keeping only inclusion-maximal primes among those to be avoided. For the first coefficient one may, when needed, avoid the dimension-\((j-1)\) components of the special fibre as well. All subsequent perturbations can be chosen in \(pJ\), and the generic differential test below ensures the generic dimension bounds. Components supported over \(p\) are unaffected by those perturbations.
+
+In the differential test use simultaneously all regular branches and their regular intersections over \(\widehat R[1/p]\). The terms \(w,wz_i\) for generators of \(pJ\) give independent first jets on each stratum off the projected image. On a stratum of dimension bound \(q\) one uses its own \(q\) tangential coordinates. If \(q<r\), exclude simultaneous zeros just by values. The bad incidences again have dimension at most the number of parameters minus one. Also retain \(b\ne0\) at the finitely many generic points of dimension-\(j\) components away from \(p\). These are extra nonzero affine-linear conditions in characteristic zero since \(pJ\) avoids each such point. They can be imposed during the same integer specialization, keeping the remaining linear polynomial nonzero at each stage. The cuts of each stratum are therefore regular of the expected codimension or empty. The quotient of the generic fibre product is exactly the fibre product of the quotients. Indeed tensor the additive difference sequence
+\[
+         0\to U_1\times_V U_2\to U_1\oplus U_2\to V\to0
+\]
+with the Koszul complex of the chosen coefficients. The first Koszul homology on \(V\) vanishes by the regularity test or the absence of common zeros. This gives the asserted kernel description. These arguments allow different equations on the two branches and only use their agreement on the intersection.
+
+After a constant cut the shorter row can still be put in standard form modulo \(p\) using its head. The leading coefficient remains \(p^N\) on the generic fibre. The quotient ring may have \(p\)-torsion. All further projection arguments are on the generic fibre and the dimension bound on the image of the projection still applies. The conclusion of \eqref{eq:7} also holds without regularity of \(p\) in this quotient. If a stabilized based representative is elementary on inverting \(p\), apply elementary dilation to its localized word. The two based matrices then agree after localization. A further substitution \(T\mapsto p^bT\) kills the finitely many coefficient errors. The interpolation proof of \eqref{eq:7} is unchanged. When the generic fibre is empty the same argument works directly by nilpotence of \(p\).
+
+\subsection{Two distinct consequences in length five}
+
+\result{Lemma~10.4.} Over \(B[T]\) with \(B\) as in \S\,10.2 of dimension four, every five-row has an elementary \(p\)-power for every prime. In dimension six and \(p\ge5\), every five-row has a linear completion.
+
+In dimension four the reduction modulo \(p\) is elementary by the stable range, since \(p\) is regular on \(B\) and \(\dim B/p\le3\). Make the two constant cuts of \S\,10.3. The triple over coefficient dimension at most two has stable class killed by a power of \(p\), by \S\,10.2 after stabilization and \eqref{eq:7}. Use the size-four argument of \S\,10.1 for triples in dimension two. This proves the first assertion.
+
+In dimension six first power the original row by a power of \(p\) so the reduction is elementary, using \S\,10.1 in length five and dimension at most five. Lift the word. Apply \S\,10.3, leaving a four-row over a coefficient ring of dimension at most five with a linear slot \(H=a+bT\). The triple over the quotient by \((a,b)\) of dimension at most three again has stable class killed by a power of \(p\). Apply that power on the original length-five representative. Compare to \(J_4\) and lift through \((a,b)\) as in \S\,10.1 by \S\,5, part 2, on the double of dimension at most five. Here no congruence modulo \(p\) needs to be preserved. Subtract a multiple of \(H\) to get the head \(1+bZ\). The computation in \S\,7 gives a constant slot with quotient dimension at most four. Specifically \(b\) avoids the dimension-five components by \S\,10.3, and each such component has infinite fraction field. Use the same positive-power choice as in \S\,10.1 at those components. Avoidance is only needed there. This argument includes a redundant slot if the relevant quotient is zero.
+
+By \S\,5, part 3, the resulting four-row is elementarily equivalent to a \(24\)-th power. In that part the only use of regularity of the constant is the dimension bound for its quotient, which we have just arranged. Lift through the earlier constant. Thus in \(W_5(B[T])\) for every sufficiently large \(h\) we have \(P_{p^h}x=P_{24}y\), where \(x\) is the original class. Indeed any further first-coordinate power preserves such a representation by \S\,4. Choose \(p^h=1+24l\). By \eqref{eq:16} we get \(x=P_{24}(y-lx)\). The group exists since the stable dimension is at most six. Suslin's factorial theorem now completes the original five-row. This argument uses the group only in length five. \hfill\(\square\)
+
+\subsection{Intersections on a second double}
+
+\result{Lemma~10.5.} Suppose \(B\) has dimension five and is as in \S\,10.2, with generic intersections of dimension at most three also over the completed base. Then every five-row on \(B[T]\) has an elementary first-coordinate \(p\)-power, at every prime.
+
+First apply \S\,10.1 to the special fibre and lift the elementary word. The first entry is arranged by \S\S\,2 and 10.2. Make two constant cuts \(c_1,c_2\) by \S\,10.3, with \((j,m,r)=(5,3,1),(4,2,1)\). Indeed \(6>4\) and \(4>3\). The generic branches and their intersections remain regular by the simultaneous derivative conditions and the Koszul calculation. The triple over \(B/(c_1,c_2)\) therefore has \(p\)-primary stable class by \S\S\,10.2--10.3. Its coefficient ring has dimension at most three. To apply Lemma~9.4 we need elementary powers of five-rows on the double of \(B/(c_1)\) along \(B/(c_1,c_2)\). Denote the new coefficient double by \(D_0\). It has dimension at most four. We give the argument because the new generic intersection can itself have two branches.
+
+In \(\operatorname{Spec}D_0[1/p]\) mark the copies of the old intersections and the new gluing locus. Their union \(Z\) has dimension at most two. Indeed each old intersection has lost one dimension, and the new locus is cut by two constants on the original branches of dimension at most four. The same bounds hold on the completed base. Outside \(Z\) the generic scheme is a disjoint union of opens of the regular branches with the indicated independent differentials. Start any five-row on \(D_0[T]\) by taking a \(p\)-power standardizable modulo \(p\), by the first assertion of \S\,10.1, even if there is \(p\)-torsion. The generic row is elementary by Gubeladze's theorem, since \(\dim D_0[1/p]\le3\). In particular we do not use unstable \(K_2\)-invariance on an intersection that is singular.
+
+The leading coefficient argument of \S\,2 extends to rings with \(p\)-torsion here. Use the elementary dilations in the original ring, where each factor is based at zero in its auxiliary variable. After localization the lifted factor is exactly \(I+p^{d_i} X N_i\). Further dilating \(X\) kills all coefficients of wrong degree, ensures the desired congruence and makes the linear coefficient an integral matrix. The full subproduct identity \eqref{eq:2} has only finitely many torsion errors, killed by one further dilation of a factor. The degree argument works using the degrees of the actual integral factors. If the generic fibre is empty, the special-fibre word lifts across a nilpotent ideal and a unit head finishes.
+
+Now make a constant cut with \(j=4,m=3\). On \(Z\) the incidence of even a single point has dimension at most \(2+N-3=N-1\), with \(N\) the number of coefficients. Impose absence of these points simultaneously with the ordinary incidence conditions. The ideal \(J[1/p]\) of the projected cut and the ideal of \(Z\) are comaximal. We can choose the interpolating constant to be a power of \(p\) on \(Z\). First solve the two prescriptions over \(D_0[1/p]\), taking the specified value on the finite cut and 1 on \(Z\), then multiply by a sufficiently high common power of \(p\) as in \eqref{eq:3}. In the derivative test perturb by \(pJ\) times the contracted ideal of \(Z\), giving all first jets wherever the constant could vanish. The result has regular generic fibre. Apply the remaining constant cut \(j=3,m=2\) and the dimension-two triple calculation exactly as in Lemma~10.4. This proves the five-row assertion on \(D_0\). Lemma~9.4 now lifts the powered triple over \(B/(c_1,c_2)\). Appending \(c_2,c_1\) proves Lemma~10.5. \hfill\(\square\)
+
+\result{Corollary~10.6.} In dimension five, at every prime including 2 and 3, each four-row has a first-coordinate \(p\)-power elementarily equivalent either to \(e\) or to
+\[
+                   (1+pbZ,\ g,\ c,\ a+bT)
+\]
+with \(c\) a nonzero nonunit, \(p,a,b\) regular and \((R/(a,b))[1/p]\) regular. Both middle entries may be made constant.
+
+Indeed first power the row to normalize modulo \(p\) by \S\,10.1. Apply \S\S\,2--3 and take the paired triple of \S\,7. Its stable class has \(p\)-power order by \eqref{eq:7}. The generic intersection for the double of \(R^\sharp\) along \(S^\sharp\) is two copies of \(S[1/p]\) of dimension at most two. Lemmas 10.5 and 9.4 now give, after another power, a liftable congruence on the paired triple, with the prescribed dual. Its second projection preserves \(J_4\). To normalize, if \((L_1,L_2)\) is the lift, right multiply by the diagonal lift of \(L_2^{-1}\) as in \S\,7. The rest of the calculation in \S\,7 through the production of \(c\) is elementary. Section~12 gives the optional simultaneous substitution, which uses no division by 2. Here all previous operations lift through first-coordinate powering by \S\,4. No claim that the power can be removed at 2 or 3 enters the proof.
+
+\result{Corollary~10.7.} If \(d=5\), a four-row with a nonzero nonunit constant \(c\) for which \((\widehat R/c)[1/p]\) is regular or zero has an elementary \(p\)-power, for every prime. Thus at 2 its square is linearly completable, and at 3 its cube is linearly completable. If the row is elementary modulo \(p\), its eighth power at 2 or its cube at 3 completes symplectically. All these completion conclusions hold in dimension four without a constant hypothesis, subject to the same reduction condition for the symplectic assertion.
+
+Indeed \(R/c\) has regular generic fibre by faithfully flat descent and satisfies the completed differential criterion of \S\,3 by the hypersurface cotangent test. The double of \(R\) along \(R/c\) has intersection of generic dimension at most three. Use Lemma~10.5, \eqref{eq:7} with the torsion observation of \S\,10.3, and Lemma~9.4 on the triple modulo \(c\). The appended row becomes elementary after powering. At 2 choose \(3m\equiv1\bmod 2^h\). Lemma~8.1 gives \(P_2u\sim_E P_{6m}u\) and \(P_8u\sim_E P_{24m}u\). At 3 choose \(8m\equiv1\bmod3^h\), giving \(P_3u\sim_E P_{24m}u\). Use Suslin's factorial theorem and, for the relative assertion, \S\,6 on \(P_mu\). In dimension four start instead with Theorem~II, proved next independently of this corollary.
+
+\section{Proof of Theorem~II}
+
+The reduction of a length-\(d\) row modulo \(p\) has an elementary \(p\)-power by \S\,10.1, since the dimension of the special fibre is \(d-1\). Apply this power and lift the elementary reduction. Apply \S\,2 and then the constant-cut calculation of \S\,3 with \(m=j-2\) at length \(j\) in dimension \(j\), for \(j=d,d-1,\ldots,4\). The numerical inequality is \(2(j-2)>j-1\). The identical argument with \(r=1\) thus applies also in lengths not listed in \S\,3. Each chosen constant preserves regularity of \(p\), and all the generic cuts have independent differentials. Thus we are left with a triple over a three-dimensional coefficient ring \(C_0=B_0/c\), where \(B_0\) is the preceding four-dimensional coefficient ring. The triple's stable class dies generically and has \(p\)-power order by \eqref{eq:7}.
+
+The double of \(B_0\) along \(C_0\) satisfies \S\,10.2, so the first assertion of Lemma~10.4 gives the hypothesis on five-rows in Lemma~9.4. That lemma gives an actual unimodular lift of a further powered triple. With \(c\) appended this gives an elementary four-row. Lifting through all earlier constants proves the asserted elementary \(p\)-power. Powering commutes with the passage through elementary orbits by \S\,4. In particular this proves a statement for the original regular base even when \(p\) is in the square of its maximal ideal. No claim about a regular parameter dividing \(p\) enters this argument.
+
+In the range \(d\ge4\) the weak Mennicke group in length \(d\) exists. For odd \(p\), \eqref{eq:16} shows this entire group is \(p\)-primary torsion. At 2 our conclusion is that each \((1+\sigma)x\) has 2-power order. The four-row periodicity assertion follows directly from Lemma~8.1.
+
+\subsection{A uniform power for completion}
+
+Let \(d\ge4\) and set \(b_d=(d-1)!\). Put \(b_d=p^s t\) with \((p,t)=1\). Every \(P_{p^s}u\) completes linearly, with the exponent independent of the row. Indeed write \(x=[u]\in W_d\). If \(P_{p^h}x=0\), then \(P_jx=x\) for each positive \(j\equiv1\bmod p^h\). At an odd prime this follows from \(\sigma x=x\) and \(p^hx=0\). At 2 write \(j=1+2^h l\) and use \(P_jx-x=l2^{h-1}(1+\sigma)x=0\). Thus for \(tm\equiv1\bmod p^h,\ m>0\),
+\[
+                 P_{p^s}u\sim_E P_{b_d}(P_m u).
+\]
+Use the factorial theorem. In particular the original row completes whenever \(p\ge d\). Together with Appendix~A and \S\,4 this yields freeness of projectives of rank at least \(d-1\) over any finite polynomial extension for \(p\ge d\). For the induction of \S\,8.3, in smaller mixed dimensions \(d'<d\) and \(d'\ge2\) the required rank is already at least \(d'\), so Appendix~A and stable range suffice. In dimension one use the stable range since the required rank is at least three.
+
+For even \(d\) replace \(b_d\) by \(4b_d\) in this argument. If \(u\) is elementary modulo \(p\), so is \(P_m u\). Section~6 gives a symplectic completion of \(P_{p^{v_p(4b_d)}}u\). For \(p> d\) one may omit the reduction hypothesis for completion of the original row. Indeed the length-\(d\) special-fibre assertion in \S\,10.1 and \eqref{eq:16} give \(P_{4b_dm}\bar u\sim_E\bar u\) for a suitable \(m\). Use \eqref{eq:11} and the order \eqref{eq:14} in length \(d\), then apply the relative assertion to that representative. This calculation concerns the upper row length \(d\) and makes no assertion that all shorter lengths have such frames.
+
+\section{The dimension-six step}
+
+\result{Theorem~III (precise form).} Let \(d=6,\ p\ge5\). In testing symplectic completion of four-rows over \(R[T]\), it suffices to treat unimodular rows
+\[
+            (1+pbZ(T),\ g(T),\ c,\ a+bT), \tag{24}\label{eq:24}
+\]
+where \(p,a,b\) is regular, \(c\ne0\) is a nonunit of \(R\), and \((R/(a,b))[1/p]\) is regular. In fact one can arrange two constant entries as explained below. If \(p\ge7\) and \((\widehat R/c\widehat R)[1/p]\) is regular or zero, the row completes symplectically. This includes a parameter \(c\). This sufficient condition applies to all four-rows with that constant which are elementary modulo \(p\). For a parameter the latter condition can be omitted.
+
+Use \eqref{eq:14}, justified here by \S\,10.1, then \S\S\,2--3 with \(r=2\), since \(3\cdot2>5\). Write \(S=R/(a,b)\). Repeat \S\,7 up to the comparison over \(S^\sharp\). The dimension of that ring is now four. The paired alternating form of the powered triple has stable class zero, and \S\,5 gives a congruence to \(J_4\) elementary after adjoining just one coordinate. Normalize its second projection to the identity by multiplying by its inverse diagonally as in \S\,7. This preserves elementarity after adjoining one coordinate. The quotient map \(R^\sharp\to S^\sharp\) is onto with kernel \((a,b)R^\sharp\) by regularity of \(p\) on \(S\). The double along this quotient satisfies \S\,10.2. Its generic fibre is a product of two copies of the double of \(R[1/p]\) along \(S[1/p]\). Consequently length five completes by Lemma~10.4. This exactly suffices for the single stabilization in \eqref{eq:5}. Use \(L_1L_2^{-1}\) as in \S\,7 and repeat the subtraction and scaling there to reach \eqref{eq:24}. All changes preserve symplectic completability in both directions. The rational transporter was used only on a four-row elementary modulo \(p\).
+
+To make both middle slots constant, before replacing either one use an even integer \(N\) at least their degrees. Modulo the head \(f_1=1+pbZ\), scale all three remaining entries by \(b^{2N}\), a square of a unit, by the triple congruence of Lemma~8.1. Then apply the elementary diagonal with entries \(b^N,b^N,b^{-2N}\) on those three entries. Thus the middle entries have been multiplied by \(b^{3N}\) and the last is unchanged. Lift and correct by \(f_1\), then set \(T=-a/b\) in the two middle entries modulo \((f_1,a+bT)\) as in \S\,7. The resulting constants may share powers of \(b\). This last simultaneous conversion is optional.
+
+\subsection{Six entries on coefficients of dimension at most six}
+
+Let \(B\) be a universally catenary Noetherian local ring of residue characteristic \(p\ge7\) with \(\dim B\le5\). Also allow dimension six if \(p\) is a nonzerodivisor. Every six-row on \(B[T]\) completes symplectically.
+
+First normalize modulo \(p\). The special coefficient ring has dimension at most five. Section~10.1 gives an elementary \(p^h\)-power on this fibre. The weak Mennicke group in length six exists by \S\,4, so \eqref{eq:16} makes the class invariant under \(\sigma\) and killed by \(p^h\). Choose \(480m\equiv1\bmod p^h\). Use \(D_6\) of \eqref{eq:11} on the \(m\)-th power of the row with a dual and use the order \eqref{eq:14}. Section~5, parts 1 and 2, gives a root of order 480 standard modulo \(p\). To keep this congruence during a cut, keep the head \(1\bmod p\), restore the other retained entries to zero modulo \(p\) by that head, and use the relative lifting of roots at the end of \S\,5.
+
+Here is a detail needed for the rational frame in the presence of torsion. By elementary operations make the root \(u\) standard modulo \(p^h\), now taking \(h\) as large as needed for the denominators in \S\,6. This works over a nilpotent thickening by clearing against the first unit. Write \(u=e+p^h x\), choose a dual column \(z\), and put \(y=-x_1z\). Then \(e^t+p^h y\) is a dual, and the stronger relation \(x_1+y_1+p^hxy=0\) holds exactly. Work first over
+\[
+       \mathbb Z_{(p)}[x,y]/(x_1+y_1+p^hxy).
+\]
+The ring has no \(p\)-torsion since the relation is nonzero modulo \(p\) in a polynomial domain. Substituting the displayed row and dual in the based rational frame gives integral entries, by subtracting its constant value before evaluation. The symplectic equations and the specified first row hold already over this ring by injectivity. Specialize to \(B[T]\). Power transport and symplectic invariance in \S\,4 finish the proof. This argument shows why a congruence of duals alone, without controlling the divided relation, was not used.
+
+\subsection{Completing a row with a generically regular constant}
+
+Take \(d=6,\ p\ge7\) and a nonzero nonunit \(c\) with \((\widehat R/c)[1/p]\) regular or zero. Every four-row with a slot \(c\) has an elementary \(p\)-power. If the row is elementary modulo \(p\), it completes symplectically. It always completes linearly.
+
+Move the constant to the last position by an elementary signed permutation, using power transport in \S\,4. Write \(C=R/c\). The stable class \(F(v)\) of the remaining triple on \(C[T]\) is killed by a power of \(p\). Indeed \(C[1/p]\) is regular by faithfully flat descent and \eqref{eq:7} applies also with \(p\)-torsion by \S\,10.3. Thus \(M=M(P_{p^h}v)\) is stably congruent to \(J_4\) by a stably elementary change of basis by \S\,5. The following step keeps control of the linear class while removing the last extra plane.
+
+The double of \(R\) along \(C\) satisfies the generic hypotheses of \S\,10.2. For a nonempty intersection, at closed points of the completed generic fibre the hypersurface equation has nonzero differential by the cotangent test of \S\,3 and regularity. Thus its derivative minors cover the intersection. Length five on the double completes by Lemma~10.4. Lengths six and seven complete by \S\,5, since \(6!\) is a unit. Longer lengths are elementary. In particular \eqref{eq:5} lifts every stably elementary matrix in sizes at least four through \(R[T]\to C[T]\).
+
+Write the congruence with orientation
+\[
+           J_{2s}\perp M=U^t J_{2s+4} U .
+\]
+If \(s>0\), lift the stably elementary \(U\) linearly to \(\widetilde U\) over \(R[T]\). Its first column has a symplectic completion over the regular ring, by \S\,12.1 in size six or by elementary transitivity and \S\,4 in larger sizes. Transposition converts row to column completions. Left multiply by the inverse completion. The reducing matrix has zero stable linear class over \(R[T]\), since that ring has zero \(\mathrm{SK}_1\). Downstairs the first column is now the first basis vector and the second is a partner. Align it over \(C[T]\) by a shear as in \eqref{eq:4}, elementary linearly. The remaining columns lie in the orthogonal complement, so the remaining block still has zero stable class and gives the shorter congruence. Iterate. This use of the linear lift through the constant avoids any assertion that an arbitrary symplectic completion on the singular quotient has zero stable linear class.
+
+At size four lift the resulting stably elementary \(U_4\) by \eqref{eq:5}. Read the triple from the first row of \(\widetilde U_4^t J_4\widetilde U_4\), dropping the initial zero. It is unimodular over \(R[T]\) and reduces to the powered triple. Correct by \(c\) and use the redundant constant. This proves the elementary power assertion.
+
+By Lemma~8.1 choose \(24m\equiv1\bmod p^h\), so \(u\sim_E P_{24m}u\). Suslin's theorem gives linear completion. If \(u\) is elementary modulo \(p\), so is \(P_m u\), and \S\,6 gives the required symplectic completion. In \eqref{eq:24} the first entry is 1 modulo \(p\), which suffices. For a parameter \(c\), every projective over \(C[T]\) is free by Theorem~I or by the field-containing case. A determinant-one completion of the unpowered triple therefore exists and has zero stable class by regularity. Stabilize by one leading axis, lift by \eqref{eq:5} and take the same alternating congruence. In this case the original four-row itself is elementary.
+
+For \(d=6,\ p\ge7\), symplectic completion for the remaining rows \eqref{eq:24} would suffice for all ranks. Length five is covered by Lemma~10.4 on one branch. Length six completes symplectically by \S\,12.1, and length seven is elementary by Appendix~A. Thus \S\,8.3 gives the conditional implication. Generic regularity of the last constant has not been proved in general.
+
+\subsection{A substitution that forces singularity}
+
+The regularity condition in Theorem~III cannot be deduced from the substitution alone. Take
+\[
+ V=\mathbb Z_{(p)}[\pi]/(\pi^2-p),\qquad
+ R=V[a,b,x,y,z]_{(\pi,a,b,x,y,z)} .
+\]
+This is a ramified regular local ring of dimension six, and \(p,a,b\) is a regular sequence. Put \(f=1+pbT^3\) and \(H=a+bT\). The row
+\[
+                        (f,T^2,f,H)
+\]
+is elementary since \(f-pbT\cdot T^2=1\). Now keep the head, the other middle entry and the linear entry fixed. In the quotient by \((f,H)\), both \(b\) and \(p\) are units, \(T=-a/b\) and \(b^2=pa^3\).
+If a constant \(c\) represents \(b^NT^2\) there for \(N\ge2\), then
+\[
+ c-a^2 b^{N-2}\in(b^2-pa^3)R_{(a,b)} .
+\]
+Indeed substitution gives the inclusion after inverting \(b\), and the principal ideal is already saturated with respect to \(b\) in this factorial local ring. Thus every such \(c\) belongs to \((a,b)^2R_{(a,b)}\). For \(c\ne0\) the hypersurface is singular at this prime, where \(p\) is invertible. By faithfully flat descent it cannot satisfy the completed regularity condition either. The example concerns this choice of projection. An elementary operation on the original row already finishes the problem.
+
+
+\section{Exact descent at the original rank}
+
+\subsection{The two changes of basis}
+
+Let \(A=R[T_1,\ldots,T_l]\), allowing \(l=0\). Fix \(0\ne b\in\mathfrak m\) and put
+\[
+ B=A[1/b],\quad H=\varprojlim_j A/b^jA,\quad D=H[1/b].
+\]
+Then \(A=B\cap H\) inside \(D\). Indeed \(b\) stays regular by flatness, \(A\) injects by separatedness and \(H/b^jH=A/b^j A\). Apply the last equality to a numerator after clearing its denominator. The same intersection assertion holds for every finite projective and its dual by splitting off a complement.
+
+Let \(G\) be an affine group scheme of finite presentation and \(X\) a right \(G\)-torsor over \(A\) for the faithfully flat topology. Suppose we have \(x_B,x_H\) with \(x_H=x_B g\) over \(D\). Then
+\[
+               X(A)\ne\varnothing
+        \quad\Longleftrightarrow\quad g\in G(B)\,G(H). \tag{25}\label{eq:25}
+\]
+In fact \(X\) is affine by faithfully flat descent. Matching its coordinates gives a section by the intersection assertion. A global section conversely provides the two factors in the stated order. For smooth \(G\), a section modulo \(b\) suffices for the closed side by lifting over the successive square-zero ideals and taking the limit.
+
+This applies to oriented frames of a rank-\(r\) projective with \(G=\mathrm{SL}_r\) and to symplectic frames with \(G=\mathrm{Sp}_{2s}\). If there were a least-dimensional counterexample to Bass--Quillen among all ranks and variable tuples, both bases for the linear test would exist for any parameter \(b\). The open side follows by patching over \(R[1/b]\) and freeness at the origin. The closed side follows over the smaller regular local ring \(R/b\). The determinant is free by stable freeness. No analogous general existence claim for the two bases of a given inner form is used.
+
+There is a useful subgroup sufficient for \eqref{eq:25}. Use all \(G(B)\) and all values over \(D\) of polynomial maps \(\mathbb A_B^m\to G_B\), with arbitrary finite \(m\). Every ordered product of these values and their inverses, followed by an element of \(G(H)\), satisfies \eqref{eq:25}. To see this, omit the last integral factor momentarily. Approximate the finitely many parameters by elements of the dense subring \(B\subset D\), so the new product is \(h\in G(B)\). Each of a fixed finite set of algebra generators of \(A[G]\) evaluated at \(h^{-1}g\) is as close as desired to its value at the identity. Indeed each evaluation is a polynomial in all old and new parameters with coefficients in \(D\). Approximating beyond the finitely many denominator bounds puts every value in \(H\). Thus \(h^{-1}g\in G(H)\). Restore the last factor. In particular root words in the split case work in their given order. For an inner form only polynomial families actually defined over \(B\) are allowed.
+
+For example, write \(\langle u,v\rangle=u^tJv\) on columns and \(S(u,v)=I+uv^tJ+vu^tJ\) for orthogonal isotropic vectors. In three standard planes let \(e,f\) be the first pair, and \(e_1,e_2\) the first axes of the next two. Put \(A_1=ee_1^tJ+e_1e^tJ,\ A_2=fe_2^tJ+e_2f^tJ\). Then \(A_i^2=A_iA_jA_i=0\),
+\(A_1A_2=e_1e_2^tJ,\ A_2A_1=-e_2e_1^tJ\). With commutator \(uvu^{-1}v^{-1}\) this gives the polynomial identity
+\[
+           [S(e,Xe_1),S(f,Xe_2)]=S(e_1,X^2e_2). \tag{26}\label{eq:26}
+\]
+It holds over \(\mathbb Z[X]\), including after passage to characteristic 2. The approximation in \eqref{eq:25} evaluates the entire product including \eqref{eq:26}.
+
+\subsection{A finite congruence and an exact matrix equation}
+
+Suppose \(g=b^{-k}M\in G(D)\) with \(M\in M_n(H)\), \(k\ge0\), for either of these two split matrix groups. Fix any \(N\ge0\) with \(b^N g^{-1}\in M_n(H)\). One may take \(N=k\) for the symplectic group and \(N=(n-1)k\) for the special linear group. Then \eqref{eq:25} is equivalent to the existence of \(C\in M_n(A)\) such that
+\[
+ \begin{array}{ll}
+    \det C=b^{Nn} & (G=\mathrm{SL}_n),\\
+    C^tJ_n C=b^{2N}J_n & (G=\mathrm{Sp}_n),
+ \end{array}
+ \qquad C M\in b^{N+k}M_n(H). \tag{27}\label{eq:27}
+\]
+Only the equation for the chosen group is imposed. In \eqref{eq:25}, write \(h\in G(B)\) for the inverse of the open factor. The equality \(h=(hg)g^{-1}\) bounds the denominators of \(h\), since \(hg\in G(H)\). Thus \(C=b^N h\) has entries in \(B\cap H=A\) with the \emph{specified} \(N\). In the other direction put \(h=b^{-N}C\). Its product with \(g\) is integral exactly by the congruence in \eqref{eq:27}. An integral matrix satisfying the group equations after inverting \(b\) already lies in \(G(H)\), since \(H\) injects and the equations supply an inverse. Conversely the same calculation recovers the congruence from \eqref{eq:25}. The congruence uses only \(M\bmod b^{N+k}\) over \(A/b^{N+k}\). The group equation is an equality in \(A\). This is a bounded parameter precision, with no degree bound in the polynomial variables of \(C\).
+
+For the linear test a numerator always exists in a slightly different formulation. Let \(P\) be oriented with bases over \(B\) and modulo \(b\). Multiply an oriented open trivialization by a common power of \(b\) and lift an oriented basis modulo \(b\) to get maps
+\[
+       A^r\xrightarrow{j}P\xrightarrow{i}A^r,\quad
+       \det i=b^k,\quad\det j=f\in 1+bA,\qquad M=ij .
+\]
+Here \(k\ge1\) and \(j\) is a basis over \(H\). Write \(\Delta=\operatorname{diag}(1,b^k,\ldots,b^k)\). With open coordinates \(\operatorname{diag}(b^{-k},1,\ldots,1)i\), the transition is \(g=b^{-k}\Delta M\) of determinant \(f\). Thus
+\[
+   P\text{ free}\ \Longleftrightarrow\
+   \exists C\in M_r(A),\quad
+        \det C=b^{kr},\qquad C\Delta M\in b^{2k}M_r(A). \tag{28}\label{eq:28}
+\]
+Here \(b^kg^{-1}=f^{-1}\operatorname{adj}(M)\operatorname{diag}(b^k,1,\ldots,1)\) is integral over \(H\), so we may fix \(N=k\). Choose the global basis oriented in the forward implication. In the reverse implication the integral product has determinant \(f\), a unit of \(H\), and so gives the required closed change of basis. Equivalently normalize \(j\) by a right diagonal factor of determinant \(f^{-1}\) over \(H\). No commutation of the factors is used.
+
+There is a second sufficient test that often has fewer unknowns. Suppose \(R=S/(t)\) for an unramified regular local ring \(S\) of mixed characteristic. Write \(V=S[T_1,\ldots,T_l]\) and choose \(\beta\) lifting \(b\). If \(M\bmod b^{k+1}\) admits a lift to \(V/\beta^{k+1}\) with determinant \(\beta^k\) there, then \(P\) is free. Lift this matrix and \(M\) simultaneously to \(L\in M_r(V)\), possible entry by entry since they agree modulo \((t,\beta^{k+1})\). Then
+\[
+                   \det L=\beta^k(1+\beta W).
+\]
+The second factor reduces to \(f\) by cancellation of \(b^k\). The two factors generate the unit ideal. Glue two free modules with transition \(L\) on the intersection of the corresponding principal opens. Their reduction glues by \(ij\) in the frames \(i^{-1},j\) on \(D(b),D(f)\), and hence is \(P\). The ambient projective is free by the published unramified theorem. This test has a variable precision \(k+1\) for a determinant with a specified valuation. Existence of the lift for every prescribed \(M\) has not been shown.
+
+\subsection{A case of the transition test for inner forms}
+
+Take \(A=R\), let \(b\) be a parameter and let \(\mathcal D\) be Azumaya over \(R\) with division algebra fibre over \(\operatorname{Frac}(R/b)\). For \(G=\mathrm{SL}_m(\mathcal D)\) (reduced norm one), suppose the sections of \eqref{eq:25} exist. If \(g\) is a product of elementary matrices over \(\mathcal D_D\) and invertible diagonal matrices, in any order, the torsor is trivial. For \(m=1\) there is no additional factorization hypothesis.
+
+Indeed \(\mathcal D_H/b\mathcal D_H\) embeds in that division algebra, because the module is projective over the domain \(R/b\). The order in \(b\) on nonzero elements of \(\mathcal D_D\) is additive on products by multiplying the first nonzero reductions. Every unit is \(b^s u\) with \(u\) and \(u^{-1}\) integral by applying this to the inverse. Move the diagonal factors to the right by conjugating the individual elementary factors, retaining their order. Write the final diagonal as \(\operatorname{diag}(b^{s_i})\operatorname{diag}(u_i)\). The norm equation gives \(\deg(\mathcal D)\sum_i s_i=0\), since integral units have unit norms. Thus the first diagonal is in \(G(B)\) and the second in \(G(H)\). Elementary factors are polynomial values over \(B\) using a basis of the free \(R\)-module \(\mathcal D\). Apply \S\,13.1.
+
+For \(m=1\) even a section on \(R[1/b]\) alone suffices in this division-fibre case. A torsor is a reduced norm equation \(\operatorname{Nrd}(x)=a\in R^\times\). Indeed a \(\mathrm{GL}_1(\mathcal D)\)-torsor is a locally free rank-one right module in the faithfully flat topology. On the residue field it is isomorphic to the regular module by simplicity and dimension. Lift a generator and use Nakayama and equality of ranks. The reduced norm is surjective as a faithfully flat sheaf by splitting the algebra, proving the assertion. Write an open solution as \(b^s y\) with \(y\in\mathcal D\) nonzero modulo \(b\). Its reduced norm stays nonzero modulo \(b\) by the division hypothesis. Hence \(s=0\), giving an integral solution. These arguments do not supply a suitable parameter or a factorization from generic triviality alone.
+
+\appendix
+\section{The top length over a regular local ring}
+
+We prove the top-length assertion used in \S\,8.3, including the endpoint \(p=d=5\). Let \(R\) be regular local of mixed characteristic and dimension \(d\ge2\), and \(A=R[T]\). Then
+\[
+                         \operatorname{Um}_{d+1}(A)=eE_{d+1}(A).
+\]
+Regularity is used here. In particular the argument does not supply this equality over a general double.
+
+\subsection{The idea}
+
+Write a row as \((x,t_1,\ldots,t_d)\), calling \(x\) the weight. One can arrange that the tail cuts out finitely many simple closed points away from the residue prime. The values of \(x\) there matter. Replacing an equation by a product or by a more convenient equation through these points can change its first-order coefficient. Section~A.2 matches that coefficient and permits extra zeros carrying weight 1.
+
+An affine point in this calculation has a one-dimensional closure at \(Y=1/T=0\). Even for an irreducible closure the normalization may have several closed points with different residue fields. We separate the branches by successively blowing up \emph{two} equations. The fibre over the closed point stays at most one-dimensional. A single hypersurface can then meet that fibre in finitely many points. Its coordinate ring on inverting \(Y\) is the quotient by our replacement equation. The branches end on different components of the divisor of \(Y\), so their valuations can be adjusted independently by units. This last property is used when only a pair of entries remains.
+
+\subsection{Elementary comparison at simple points}
+
+\subsubsection{A comparison of pairs with a spare coordinate}
+
+Let \(D\) be Noetherian, with regular elements \(b,a\). Let \(\Sigma\) be a finite set of maximal ideals where \(D_q\) is a DVR and \(b,a\) have order one. Suppose
+\[
+ a-b\in q^2D_q,\qquad x'=x\ne0\text{ in }\kappa(q) \quad(q\in\Sigma).
+ \tag{A.1}\label{eq:A.1}
+\]
+Assume \(x\) is a unit modulo \(b\), and \(x'\) a unit modulo \(a\). Off \(\Sigma\) suppose \(x-1\in bD_{\mathfrak p}\) and \(x'-1\in aD_{\mathfrak p}\). Then the pair \((x,b)\) is carried to \((x',a)\) by a product of shears and transvections
+\[
+ I_2+c(v,w)^t(-w,v),\qquad v,w,c\in D.
+ \tag{A.2}\label{eq:A.2}
+\]
+In particular, if \(D\) is the quotient by the other entries of a row of length at least three, the comparison lifts to elementary equivalence of the full rows. Those other entries are identical at the two ends.
+
+Choose \(y,y'\) inverse to the respective weights modulo their equations. In the total quotient ring put
+\[
+ u=(y-1)/b,\quad v=(x-1)/b,\qquad u'=(y'-1)/a,\quad v'=(x'-1)/a .
+\]
+The differences \(u-u'\) and \(v-v'\) are integral. This follows off the specified points from the hypotheses, and at the points by \eqref{eq:A.1}, since the numerator of each difference over \(ab\) vanishes to order at least two. Equivalently one can check membership in the ideal \((ab)\) locally. With \(L,U\) the lower and upper two-by-two shears,
+\[
+ M=L(u)U(b)L(v)=
+ \begin{pmatrix}x&b\\ (xy-1)/b&y\end{pmatrix}
+\]
+is integral, and likewise \(M'\). Multiplying \(M'\) on the left and right by integral lower shears makes its outer parameters \(u,v\). The quotient of \(M\) by this adjusted matrix on the right is
+\[
+ I_2+(b-a)(1,u)^t(-u,1).
+ \tag{A.3}\label{eq:A.3}
+\]
+It is integral. To express it globally in \eqref{eq:A.2}, use all \(s\in D\) with \(s u\in D\), interpreting the fractions using denominator \(b\). One has
+\[
+ b-a=\sum_i c_i s_i^2.
+ \tag{A.4}\label{eq:A.4}
+\]
+Indeed membership in the ideal generated by these squares can be tested locally, and the denominator ideal is the colon ideal \((b):(y-1)\). Off \(\Sigma\) it is the unit ideal. At a point of \(\Sigma\) it contains a uniformizer and \eqref{eq:A.1} applies. The factors with columns \((s_i,s_i u)^t\) have zero pairwise cross terms, giving \eqref{eq:A.3} exactly. Thus all the comparison factors are products of \eqref{eq:A.2} and shears. For the right action on rows, use \(M^{-1}M'\). Conjugation by an integral determinant-one matrix preserves the set \eqref{eq:A.2} by the two-dimensional alternating identity. This justifies moving a left factor to the right.
+
+All the data in \eqref{eq:A.2} lift arbitrarily, preserving the transvection identity. With one extra position, for a column \(V\) and row \(W\) with \(WV=0\),
+\[
+ \left[\begin{pmatrix}I&V\\0&1\end{pmatrix},
+             \begin{pmatrix}I&0\\W&1\end{pmatrix}\right]
+       =\operatorname{diag}(I+VW,1).
+ \tag{A.5}\label{eq:A.5}
+\]
+Use \(V=c(v,w)^t,\ W=(-w,v)\). The resulting word fixes the spare coordinate at its end. Additions from the retained entries remove all lifting errors. Formula \eqref{eq:A.4} removes the need for any unstable or stable symplectic excision in this comparison.
+
+\subsubsection{How to replace one equation}
+
+We will apply the following comparison twice. Let \(B\) be regular Noetherian of finite dimension. Let \((x,t_1,\ldots,t_r)\) have \(r\ge2\). Suppose its tail has Artinian quotient supported at maximal ideals of height \(r\), with specified reduced field factors at \(\Sigma\). On the other factors let \(x=1\), including any nilpotent structure. Let \(a\) be a nonzerodivisor through \(\Sigma\), nonzero in each \(qB_q/q^2B_q\) there, with \(\dim B/a\le r-1\).
+
+Using elementary changes on the tail we can make the first of its entries, now \(b\), agree with \(a\) modulo \(q^2B_q\) at all specified points. Indeed the original entries give a basis of each cotangent space. Over the product of the residue fields an arbitrary nonzero first column at every factor extends to an elementary matrix in size \(r\), and the word lifts. Write the other entries as \(h_2,\ldots,h_r\). We can arrange that these are a regular sequence on \(B\) and on \(B/a\) wherever they have a common zero. More explicitly, in choosing the next \(h_i\) avoid the minimal primes of both preceding cuts by additions from the unused entries including \(b\). These primes have height at most \(r-1\) in \(B\), by the height theorem, so none contains the entire tail. Use coefficients in \(\bigcap_{q\in\Sigma}q\), to preserve the first-order data. For the finite list it suffices to avoid its inclusion-maximal primes. At a prime where the entry vanishes use a coefficient in all other listed primes and outside this one, also in the indicated intersection. This is possible by prime avoidance. Regularity follows inductively by Cohen--Macaulayness. A unit ideal at an intermediate stage causes no problem.
+
+In \(D=B/(h_2,\ldots,h_r)\), both \(b,a\) are regular, by height for the original tail and by the simultaneous choice for \(a\). At the specified points \(D_q\) is a DVR. The quotient by \(a\) there and globally in \(D\) is Artinian or zero. Choose \(x'\) to take the old values at the specified points and to be 1 on all remaining factors of \(D/a\). The comparison in \S\,A.2.1 gives
+\[
+ (x,b,h_2,\ldots,h_r)\sim_E (x',a,h_2,\ldots,h_r).
+ \tag{A.6}\label{eq:A.6}
+\]
+After passing to \(B/a\) the retained tail again has the stated properties with height \(r-1\) at its zeros if these zeros all have that height there. This height follows from the regular sequence and the dimension bound. Changes in the shorter row lift and the errors can be cleared by \(a\).
+
+For a last pair we can still use \S\,A.2.1 if one previously retained equation is available for \eqref{eq:A.5}. In that step there is no two-slot tail on which to correct the first-order data. Section~A.6 provides the correction by units instead.
+
+\subsection{Obtaining the finite set of points}
+
+We give the genericity details since finite normalization cannot be assumed for arbitrary curves in a nonexcellent ring. We use no assumptions about the residue field.
+
+Reduce the length-\((d+1)\) row modulo \(p\). The coefficient ring has dimension \(d-1\), so Suslin's polynomial transitivity theorem in length at least \(\max(3,(d-1)+2)\) applies. Lift the word and order the row as \((x,f,t_2,\ldots,t_d)\), with \(f\equiv1\bmod p\). Allow additions from \(x\) to every tail entry, with coefficients
+\[
+ p\left(\lambda_{i0}+\lambda_{iT} T+\sum_j\lambda_{ij}z_j\right),
+ \qquad \lambda_{i*}\in\mathbb Z,
+ \tag{A.7}\label{eq:A.7}
+\]
+where the \(z_j\in R\) are the non-Cohen coordinates in a Cohen presentation of \(\widehat R\). In the ramified case they are a regular parameter system of \(R\), and in the unramified case complete \(p\) to one. The presentation is over a complete coefficient DVR \(V\). In the unramified case it is the power series ring in \(d-1\) coordinates. In the ramified case it is the power series ring in \(d\) coordinates modulo one relation \(p-g\) with \(g\) of order at least two in the coordinates. Indeed the chosen lifts generate the complete ring over \(V\), and one can expand \(p\in\mathfrak m^2\) recursively in them. The resulting regular hypersurface surjects onto a domain of the same dimension, so gives the presentation.
+
+We require the common zeros over \(\widehat R[1/p][T]\) to be simple. Here and below partial derivatives on the formal power series ring are taken over \(V\). At every closed point of the generic fibre of that power series ring in \(l\) variables, the partials identify its cotangent space with the residue vector space of dimension \(l\). In fact the prime downstairs has one-dimensional quotient. In that local domain \(p\) has field localization, so every nonzero prime contains \(p\), and any height-one prime avoiding \(p\) would be impossible. If the dimension were larger than one, a nonunit outside the finitely many height-one primes over \(p\) would give just such a prime. The quotient is finite over \(V\) by completeness, since \(p\) is a parameter and the residue field agrees. Each coordinate is thus algebraic and separable over \(\operatorname{Frac} V\). Its minimal polynomial gives a nonzero derivative in that direction and zero derivatives in the others. These derivatives kill the square of the prime and the local dimension is \(l\). This proves the assertion. In particular the ramified relation has nonzero gradient on its generic fibre by regularity at all closed points, hence everywhere there.
+
+The generic fibre ring \(\widehat R[1/p][T]\) has dimension at most \(d\). On each chart of a nonzero relation derivative, use the \(d-1\) tangential derivatives and \(\partial_T\), omitting the relation in the unramified case. At any common zero the weight is invertible. For each equation its value and these \(d\) derivatives can be prescribed independently by the parameters in \eqref{eq:A.7}. The constants and coordinate functions give this surjective linear map, and multiplication by \(px\) acts triangularly with invertible diagonal on the values and derivatives. With \(N\) parameters in total, the bad incidence of zero values and singular derivative matrix has dimension at most \(N-1\). Indeed after solving for the \(d\) values the matrix has \(d^2\) free coordinates, and the determinant cuts dimension by one. This argument is on finitely many affine charts with polynomial parameter rings. Choose each parameter to be an integer avoiding its constant values at the finitely many current generic points. Every residue field here has characteristic zero. At each step the dimension drops by at least one, killing the bad incidence. At common zeros the \(d\) independent differentials imply independence modulo the square of the prime, so the local rings at those zeros are fields after quotienting. This uses regularity, the dimension bound and the height theorem. These calculations over the completion only choose integer coefficients in the original ring.
+
+Write \(Z=\operatorname{Spec} A/(f,t_2,\ldots,t_d)\) after the changes. On it \(p\) is invertible. Faithful flatness gives a reduced zero-dimensional scheme over the original ring, hence a finite set of field factors. If it is empty a redundant slot completes the reduction. Make \(f(0)=1\) by a reciprocal constant scaling against the weight. Then \(T\) is invertible on \(Z\). With \(Y=1/T,\ l=\deg f\), put
+\[
+ S=R[Y]_{(\mathfrak m,Y)},\qquad F_0(Y)=Y^l f(1/Y).
+\]
+The polynomial \(F_0\) is monic with reduction \(Y^l\). Thus \(R[Y]/F_0\) is finite local and no localization is lost in passing to \(S\). The image \(C\) of \(S\) in \(\mathcal O(Z)\) is finite local over \(R\), reduced, and \(C[1/Y]=\mathcal O(Z)\). Each component has dimension one by the preceding principal ideal argument with \(Y\). The points of \(Z\) have height \(d\) in \(A\) by the parameter theorem and catenarity in the regular local ring \(S\), or by using \(S[1/Y]\) at these points.
+
+The completion of \(C\) is reduced. Indeed it is \(C\otimes_R\widehat R\), still injected into its localization at \(Y\), which is the reduced completed-base quotient constructed using \eqref{eq:A.7}. Thus \(C\) has finite normalization \(D\). To see this directly, \(p\) misses every minimal prime and is a parameter. The complete reduced curve has finite normalization, and some \(p^M\) times that normalization is in \(\widehat C\), by finite length of the quotient. Every element of \(D\subset C[1/p]\) maps into the completed normalization. Contracting after clearing denominators gives \(p^M D\subset C\) by faithful flatness. This proves finiteness. The ring \(D\) is a product of semilocal Dedekind domains. The construction below treats all its closed points at once.
+
+\subsection{Separating the branches by blowups in two equations}
+
+Here is the geometric lemma used in the proof. Write \(X=\operatorname{Spec} S\), with \(Y\) a parameter, and take the closed reduced curve \(\operatorname{Spec}C\) just obtained. Only finite normalization and invertibility of \(Y\) at the generic points of the curve are needed in this section.
+
+There is a projective birational morphism \(\rho:X'\to X\), an isomorphism away from \(Y=0\), with these properties.
+
+\begin{itemize}
+\item \(X'\) is regular. At points of the closed fibre the reduced total divisor of \(Y\) has at most two components and they are coordinate divisors.
+\item The reduced closed fibre is a union of regular projective lines over finite extensions of the residue field, meeting only in ordinary transverse nodes. On the smooth part of any line it is contained in a divisor component. Away from finitely many points just one component passes through it.
+\item The strict transform of the curve is \(\operatorname{Spec}D\). At its closed points it meets just one component of the divisor, whose local equation is a uniformizer on that branch. Each of these points is on a smooth part of a different exceptional line and on a different exceptional divisor, which meets the fibre there in that line.
+\end{itemize}
+
+The assertion about coordinate divisors is a conclusion of this construction for \(Y\). It imposes no condition on the divisor of \(p\).
+
+\subsubsection{Choosing centres over small residue fields}
+
+We record the section choice used below. On a reduced projective curve made of finitely many projective lines as above, for all sufficiently high powers of an ample invertible sheaf one may prescribe nonzero values at a fixed finite set including the nodes, and simple zeros with prescribed nonzero first derivatives at finitely many smooth closed points. The other zeros can be required simple as zeros in regular local rings. Additional points may be excluded. Choose on the normalization and match values at the nodes. At a node of the construction the two residue fields at the preimages are the node field and the two branches form a reduced union with intersection the reduced point. Thus agreement of values suffices.
+
+Here are details on each line over a field \(k'\). Prescribe jets on a finite scheme of fixed length. For an infinite field, on the complement the sections in the allowed affine family surject onto jets of length two for sufficiently large degree. The incidence of a repeated geometric root there has codimension at least one in parameter space, since its point varies in dimension one. The prescribed points are dealt with in their local rings, including inseparable points. For a finite field of order \(Q\), at closed points of degree \(\le L\) outside the prescriptions, the asymptotic proportion avoiding all double zeros is the finite product of \(1-Q^{-2\deg z}\), by interpolation. Its limit as \(L\) grows is positive since there are at most \(O(Q^j)\) points of degree \(j\). For a degree-\(n\) section, a point of degree \(j>L\) has double-zero probability at most \(Q^{c-2j}\) if \(2j\le n\), by counting multiples of its squared equation and allowing \(c\) fixed linear conditions. If \(2j>n\) a nonzero section has none. The omitted tail is bounded by a constant times \(\sum_{j>L} Q^{-j}\), uniformly in \(n\). One may prescribe a nonzero value to exclude the zero section. These arguments work for every sufficiently large degree.
+
+For an ambient projective scheme over the affine local base, such fibre sections lift by Serre vanishing. One may impose ambient first jets at specified smooth points of the fibre compatible with the restriction. Use the union of the reduced fibre with the finite infinitesimal neighbourhoods and the exact sequence of its ideal. All regularity and transversality requirements at closed points can be checked on the closed fibre. For example regular local parameters at a closed specialization remain a regular immersion on localizing along its zero scheme, and every point on a proper scheme over a local base has a closed specialization over the closed point. No openness theorem for the regular locus of an arbitrary nonexcellent ring is required.
+
+\subsubsection{The permitted operations}
+
+Start with the blowup of \(Y\) and a second parameter. The reduced fibre is a projective line. In the usual two charts the total divisor consists of the exceptional divisor and the strict transform of \(Y\), meeting in coordinate position. We use two more operations.
+
+\begin{enumerate}
+\item Blow up the intersection of two boundary components which meet. At their intersections the two equations \(u,v\) are independent parameters. No third component passes through the intersection. The point on the fibre is either a crossing of two lines or a point where a single line in one divisor meets the other divisor transversely. The centre meets the fibre in finitely many reduced points.
+\item At a point on a single component \(u=0\) cut that component by a section \(v\) restricting to a simple zero along its fibre line. Use \S\,A.4.1 to avoid all crossings and other designated points, and to have only simple additional intersections with the fibre. Blow up the ideal of \(u,v\), defined globally by the component and the chosen divisor. One may impose the linear part of \(v\) subject to the simple-zero condition.
+\end{enumerate}
+
+For precision, the induction on the configuration of the fibre in these operations is as follows. At a simple intersection with a line the line is in \(u=0\) and \(v\) restricts to a uniformizer on it. In the chart \(u=v u'\) its strict transform meets the new exceptional line at \(u'=v=0\), transversely. In the other chart \(v=u v'\) the new line is in \(u=0\). If the divisor \(v=0\) was already a boundary component its strict transform meets the new line at the other end. An old line in this second divisor is treated by interchanging the two coordinates. Thus at an old node the two strict transforms meet the new line at different ends. The new line is \(\mathbb P^1\) over the closed point field. Every old line is unchanged as a curve, since its intersection ideal is locally principal. Set-theoretically there are only the strict transforms and these new lines. Their reduced structure at a meeting is the union of two regular curves with independent tangent directions, hence their scheme intersection is the reduced point by Nakayama. The chart parameters also give the asserted boundary description, with exponents in \(Y\) allowed to increase. Regularity of the blowups follows from these regular centres. At non-rational points on the exceptional line the additional local parameter is the lift of an irreducible polynomial of the line coordinate. This argument requires no separability.
+
+\subsubsection{Termination}
+
+Throughout, the strict transform of the curve is finite over the original curve and contained in its finite normalization in the sense of intermediate rings. Indeed the normalization maps through each blowup, since a nonzero ideal on each regular branch is invertible when its support is finite. Its proper image is the strict transform, which is quasi-finite over the original curve and proper. The new intermediate ring therefore contains the preceding one. The length of its quotient in \(D\) is a nonnegative integer.
+
+First remove double-boundary points on the strict transform using operation 1. On a normalized branch with orders \(a,b>0\) of the two equations the sum of the orders of the \emph{reduced} boundary drops from \(a+b\) to \(\max(a,b)\). Compute this in the charts by division by the coordinate of smaller order. The sum over all branches cannot increase elsewhere.
+
+At a remaining point on a single divisor \(u=0\), let \(C'\) denote the local ring of the current reduced curve there. If \(u\) generates its maximal ideal, this is a DVR with parameter \(u\). Otherwise choose the transverse \(v\) of operation 2 with image outside \(u C'\). On the cotangent space exclude the kernel of restriction to the line and the kernel of restriction to the cotangent space of \(C'/(u)\). Both are proper by the simple-line and non-principal-maximal-ideal conditions. Two proper linear subspaces cannot cover a vector space, even over the field of two elements.
+
+The sum of the reduced boundary orders does not increase under this blowup. If the intermediate ring has not grown, the centre ideal on the strict transform was already invertible there, since it is the restriction of the exceptional ideal and is nonzero on every branch. Locally it is then generated by \(v\), as \(v\notin u C'\). In \(u=v u'\) the ratio \(u'\) is a nonunit. This creates a double-boundary point on the curve, so operation 1 gives a strict decrease next. It follows by the two integer measures that after finitely many steps the strict transform is regular and transverse to single components at all its closed points. It equals the finite normalization.
+
+Finally use operation 2 at each of these points, avoiding the others. On a branch with \(u\) a uniformizer the ratio \(v/u\) is integral, so the branch meets the new exceptional line in the \(u\)-chart, away from its node with the old line. A simple fibre zero gives a separate exceptional component over that point. More explicitly, the new exceptional divisor over the centre might be connected over several fibre zeros. We use a \emph{different blowup for each designated point}, with the centre disjoint from all other designated points. The exceptional component through the chosen point is then distinct from every component through the other designated points. This is all the separation of divisors needed below.
+
+\subsection{A distinguished equation on the original ring}
+
+We retain the notation of \S\S\,A.3--A.4. In this section we construct a monic \(G\in R[Y]\), with \(G\bmod\mathfrak m=Y^n\), \(n>0\), such that
+\[
+ P(T)=T^nG(1/T),\qquad
+ A/P \simeq (S/G)[1/Y]\simeq L[1/Y].
+ \tag{A.8}\label{eq:A.8}
+\]
+Here \(L\) is a regular semilocal ring of dimension \(d\), finite over \(R\), and \(Y\) is a nonzerodivisor. At every maximal ideal of \(L\), \(Y\) is a unit times a positive power of a parameter. Also \(L\) surjects onto \(D\), and at its designated closed points the reduced local parameter of \(Y\) maps to a uniformizer. The corresponding height-one prime divisors for different designated points are distinct. The equation \(P\) cuts through all of \(Z\) with nonzero differential in each ambient cotangent space.
+
+Choose a relatively ample invertible sheaf of the form \(\mathcal O_{X'}(-\Delta)\) for an effective divisor supported over \(Y=0\). Indeed negative exceptional divisors are ample for the individual blowups, and taking a sufficiently high power from the preceding stages followed by tensoring with the new negative exceptional bundle gives relative ampleness for the composite. Replace it by a sufficiently high power \(\mathcal L\). Regard it as an invertible ideal. Denote the normalized strict transform by \(C'\) and the reduced closed fibre by \(E\).
+
+Choose a section of \(\mathcal L\) vanishing on \(C'\) and with only simple zeros on \(E\), all away from double-boundary points and nodes. Its zeros include the designated points. Indeed \(C'\cap E\) consists of those reduced points, since the equation of the exceptional component vanishes simply on \(C'\). Thus the section on \(E\) from \S\,A.4.1 agrees with the zero section on \(C'\). The exact sequence for the union and Serre vanishing lift them. At any such zero the section in a local trivialization has linear part independent of the single boundary parameter, since its derivative along the line is nonzero.
+
+Put \(J=\Gamma(X',\mathcal I_{C'}\mathcal L)\subset S\), using \(\rho_*\mathcal O_{X'}=\mathcal O_X\) by normality and proper birationality. This is a finite ideal. By restriction to \(Y\ne0\), \(J[1/Y]\) is the ideal of \(Z\) there. In particular \(Y^aF_0\in J\) for some \(a\ge0\). The chosen section is an element \(g\in J\). By adding \(Y^{a+b}F_0\) if needed, for large \(b>0\), ensure \(g\bmod\mathfrak m\ne0\) in \(k[Y]_{(Y)}\), where \(k=R/\mathfrak m\). This does not change the fibre restriction. Since \(g\) vanishes on the curve, it is a nonunit.
+
+It is essential to retain the good section after making the equation monic. Write \(\mathfrak n=(\mathfrak m,Y)S\). In \(\widehat S=\widehat R[[Y]]\), Weierstrass preparation writes \(g\) as a unit times a monic distinguished polynomial \(\widehat G\) of degree \(n>0\). Thus \(\widehat G\) belongs to \(J\widehat S\) and has the class of a nonzero scalar multiple of \(g\) modulo \(\mathfrak n J\widehat S\).
+
+Here \(S/J\) is finite over \(R\), since \(Y^aF_0\) is monic distinguished. Its completion agrees with tensoring by \(\widehat R\). Membership of \(Y^n+\sum_{i<n} c_iY^i\) in \(J\) is the finite linear equation
+\[
+ \sum_{i<n} c_i\,[Y^i]=-[Y^n]\quad\text{in } S/J .
+ \tag{A.9}\label{eq:A.9}
+\]
+By faithful flatness it has a solution over \(R\), and the completed kernel is the tensor product of the kernel with \(\widehat R\). Consequently one may choose solutions over \(R\) arbitrarily close coefficientwise to the indicated solution over \(\widehat R\). For sufficiently close approximation the resulting \(G\in J\) is distinguished and has the same class as \(\widehat G\) in \(J\widehat S/\mathfrak n J\widehat S\). For the latter assertion apply Artin--Rees to \(J\subset S\), so \(J\cap\mathfrak n^N\subset\mathfrak n J\) for large \(N\), also after completion. This is one finite approximation. The resulting polynomial still vanishes on \(C'\) as a section, and its restriction to the reduced fibre is the old one up to a nonzero scalar.
+
+Let \(H\subset X'\) be its zero scheme as a section of \(\mathcal L\). Its closed fibre is finite, so \(H\to X\) is finite by properness, upper semicontinuity of fibre dimension and proper quasi-finiteness. At its closed points \(H\) is regular and the reduced boundary on it is a single regular parameter, by the linear independence just established. Thus \(H=\operatorname{Spec}L\) has the stated regularity, dimension and boundary properties. In the dimension count, closed local charts of a blowup along two parameters again have the original local dimension, as one sees from the chart equation with one new variable and a closed point in the projective line. The section then removes one dimension. The ordinary function \(G\) vanishes on \(H\), so finiteness holds also over \(R[Y]/G\), finite over \(R\). The closed immersion \(C'\subset H\) gives \(L\to D\). Distinct designated exceptional components remain separate on \(H\), since no boundary intersections occur there. Away from the divisor the blowups are isomorphisms and the invertible ideal is the unit ideal, proving \eqref{eq:A.8}. In particular \(A/P\) is regular and has dimension at most \(d-1\), since all closed points of \(L\) are removed. The cotangent assertion follows from regularity of the hypersurface at \(Z\).
+
+\subsection{Removing the new equation and the residual tail}
+
+Apply \eqref{eq:A.6} to \(B=A,\ r=d,\ \Sigma=Z,\ a=P\). This is possible by \eqref{eq:A.8} and \S\,A.3. We may henceforth work over \(B=L[1/Y]\). The row has length \(d\) there, with tail of length \(d-1\). Its designated points are exactly \(\operatorname{Spec}D[1/Y]\), simple on the tail. At all other tail factors the weight is 1. We keep the previously removed equation as a spare coordinate for lifting.
+
+We explain the induction in detail. At any stage write \(L_*\) for a regular semilocal ring of dimension \(r+1\) at its maximal ideals, with a surjection to \(D\), and \(B_*=L_*[1/Y]\). At the closed points on \(D\), the parameter defining the reduced divisor of \(Y\) restricts to a uniformizer. It has a different global prime divisor for each such point. At other maximal ideals \(Y\) is also a positive power of a parameter times a unit. There is a tail of length \(r\) over \(B_*\) as above with every zero of height \(r\). Initially these are the conclusions of \S\,A.5 and \eqref{eq:A.6}.
+
+For \(r\ge2\), choose \(a\in Q=\ker(L_*\to D)\) as follows. At each maximal ideal on \(D\) prescribe a nonzero cotangent vector in the kernel of restriction to the branch cotangent space. This vector is independent of the boundary parameter. The kernel has dimension \(r\) and is the image of \(Q\). Elsewhere require \(a\) to be a unit. The conditions can be met by the Chinese remainder theorem on \(Q\), using the squares of the finitely many maximal ideals. At the points on \(D\) the ideal \(Q\) is locally generated by \(r\) parameters. Indeed lift a basis of the kernel just used. The quotient by the lifts is a regular one-dimensional local domain mapping onto the one-dimensional branch, hence is that branch. In particular the chosen \(a\) also has nonzero cotangent vector at the generic point of each branch as an equation of that point in \(B_*\). One may include it among the chosen lifts and localize the resulting regular sequence.
+
+The quotient \(L_*/a\) is regular semilocal, with dimension \(r\) at every maximal ideal, and the boundary and branch conditions persist. In particular the different designated prime divisors cannot become a single prime after cutting. A common prime would map to a single irreducible subset of the former boundary meeting two distinct disjoint components. The boundary components in \(L_*\) are disjoint since locally there is only one. We have \(\dim B_*/a\le r-1\). Apply \eqref{eq:A.6} and lift after reduction, thereby reaching the next stage.
+
+For \(r=1\), \(Q\) is generated by one nonzerodivisor \(a\) in \(L_*\). This follows from the parameter description, with unit ideal at any other maximal ideals, and freeness of invertible modules over a semilocal ring. Each height-one boundary component is likewise principal, since regular local rings are factorial and \(L_*\) is semilocal. The map
+\[
+ B_*^\times\longrightarrow D[1/Y]^\times
+ \tag{A.10}\label{eq:A.10}
+\]
+is surjective. In fact the equation of each designated component is a unit after inverting \(Y\) and restricts to valuation 1 at its branch and 0 at all other closed points of \(D\). After matching the finitely many valuations, the remaining unit of \(D\) lifts to a unit of \(L_*\) by the surjection and by choosing nonzero residues at any maximal ideals off \(D\).
+
+Write the pair as \((x,b)\). Both \(a\) and \(b\) generate the maximal ideal at each designated point. Use \eqref{eq:A.10} to multiply \(a\) by a unit of \(B_*\) so that \(b/a\) becomes 1 at every such point. The ideal of \(a\) is unchanged. Use \eqref{eq:A.10} again to lift the weight values to one unit \(x'\). Now \eqref{eq:A.1} holds, and \S\,A.2.1 carries the pair to \((x',a)\) with a spare slot. To be explicit, the pair is the reduction modulo all previously retained equations. Each shear or transvection lifts by \eqref{eq:A.5} over the original polynomial ring. A lift of \(x'\) and the previously retained equations generate the unit ideal, so the other slot of the pair is redundant and the entire row is elementary.
+
+This proves the elementary assertion of Appendix~A. In particular it does not require the elementary group on pairs to be transitive. The construction used no Henselization or descent of a frame from a completion.
+
+\section*{Scope of the computations}
+The companion program checks finite instances of the polynomial expansions, interpolation identities, matrix products and exponent calculations. It also multiplies the polynomial matrices in \eqref{eq:26} coefficient by coefficient and tests the order of the frame changes in \eqref{eq:5} and \eqref{eq:14}. These computations do not construct the integral frame in \eqref{eq:10} or verify the geometric arguments, the cited theorems or projective freeness.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{AFsphere}
+A. Asok and J. Fasel,
+\bibdoi{10.1112/jtopol/jtt046}{Algebraic vector bundles on spheres},
+J. Topol. \textbf{7} (2014), no.~3, 894--926.
+
+\bibitem{AFthree}
+A. Asok and J. Fasel,
+\bibdoi{10.1215/00127094-2819299}{A cohomological classification of
+vector bundles on smooth affine threefolds},
+Duke Math. J. \textbf{163} (2014), no.~14, 2561--2601.
+
+\bibitem{AHW1}
+A. Asok, M. Hoyois and M. Wendt,
+\bibdoi{10.1215/00127094-0000014X}{Affine representability results in
+\(\A^1\)-homotopy theory, I: Vector bundles},
+Duke Math. J. \textbf{166} (2017), no.~10, 1923--1953.
+
+\bibitem{AHW2}
+A. Asok, M. Hoyois and M. Wendt,
+\bibdoi{10.2140/gt.2018.22.1181}{Affine representability results in
+\(\A^1\)-homotopy theory, II: Principal bundles and homogeneous spaces},
+Geom. Topol. \textbf{22} (2018), no.~2, 1181--1225.
+
+\bibitem{AHW3}
+A. Asok, M. Hoyois and M. Wendt,
+\bibdoi{10.14231/AG-2020-023}{Affine representability results in
+\(\A^1\)-homotopy theory III: Finite fields and complements},
+Algebr. Geom. \textbf{7} (2020), no.~5, 634--644.
+
+\bibitem{Bass}
+H. Bass, \bibdoi{10.1007/BFb0073718}{Some problems in
+\textquotedblleft classical\textquotedblright\ algebraic \(K\)-theory},
+in \emph{Algebraic \(K\)-Theory, II}, Lecture Notes in Math.
+\textbf{342}, Springer, Berlin, 1973, 1--73.
+
+\bibitem{Gub}
+J. Gubeladze, \bibdoi{10.1016/j.aim.2018.08.011}{Unimodular rows over monoid rings},
+Adv. Math. \textbf{337} (2018), 193--215.
+
+\bibitem{HK}
+A. Hogadi and G. Kulkarni,
+\bibdoi{10.1515/crelle-2017-0049}{Gabber's presentation lemma for
+finite fields}, J. Reine Angew. Math. \textbf{759} (2020), 265--289.
+
+\bibitem{Horrocks}
+G. Horrocks,
+\bibdoi{10.1112/plms/s3-14.4.714}{Projective modules over an extension
+of a local ring}, Proc. London Math. Soc. (3) \textbf{14} (1964),
+no.~4, 714--718.
+
+\bibitem{vdK}
+W. van der Kallen,
+\bibdoi{10.1016/0022-4049(89)90035-2}{A module structure on certain
+orbit sets of unimodular rows}, J. Pure Appl. Algebra \textbf{57}
+(1989), no.~3, 281--316.
+
+\bibitem{KW}
+J. L. Kass and K. Wickelgren,
+\bibdoi{10.1215/00127094-2018-0046}{The class of
+Eisenbud--Khimshiashvili--Levine is the local \(\A^1\)-Brouwer degree},
+Duke Math. J. \textbf{168} (2019), no.~3, 429--469.
+
+\bibitem{LSV}
+A. Lavrenov, S. Sinchuk and E. Voronetsky,
+\bibdoi{10.1093/imrn/rnac320}{On the \(\A^1\)-invariance of \(K_2\) modeled on linear and even orthogonal groups},
+Int. Math. Res. Not. IMRN \textbf{2023}, no.~24, 21906--21942.
+
+\bibitem{Lindel}
+H. Lindel,
+\bibdoi{10.1007/BF01389017}{On the Bass--Quillen conjecture concerning
+projective modules over polynomial rings}, Invent. Math. \textbf{65}
+(1981), no.~2, 319--323.
+
+\bibitem{Morel}
+F. Morel,
+\bibdoi{10.1007/978-3-642-29514-0}{\(\A^1\)-Algebraic Topology over
+a Field}, Lecture Notes in Math. \textbf{2052}, Springer, Heidelberg,
+2012.
+
+\bibitem{Popescu}
+D. Popescu,
+\bibdoi{10.1017/S0027763000001288}{Polynomial rings and their
+projective modules}, Nagoya Math. J. \textbf{113} (1989), 121--128.
+
+\bibitem{PopQ}
+D. Popescu,
+\bibdoi{10.1007/978-3-030-52111-0_9}{The Bass--Quillen conjecture and
+Swan's question}, in \emph{Combinatorial Structures in Algebra and
+Geometry}, D. I. Stamate and T. Szemberg (eds.), Springer, Cham,
+2020, 115--121.
+
+\bibitem{QuillenK}
+D. Quillen, \bibdoi{10.1007/BFb0067053}{Higher algebraic \(K\)-theory:
+I}, in \emph{Algebraic \(K\)-Theory, I}, Lecture Notes in Math.
+\textbf{341}, Springer, Berlin, 1973, 85--147.
+
+\bibitem{Quillen}
+D. Quillen,
+\bibdoi{10.1007/BF01390008}{Projective modules over polynomial rings},
+Invent. Math. \textbf{36} (1976), no.~1, 167--171.
+
+\bibitem{Rao}
+R. A. Rao,
+\bibdoi{10.1007/BF01410201}{The Bass--Quillen conjecture in dimension
+three but characteristic \(\ne2,3\) via a question of A. Suslin},
+Invent. Math. \textbf{93} (1988), no.~3, 609--618.
+
+\bibitem{Stavrova}
+A. Stavrova, \bibdoi{10.1016/j.indag.2021.08.002}{\(\A^1\)-invariance
+of non-stable \(K_1\)-functors in the equicharacteristic case},
+Indag. Math. (N.S.) \textbf{33} (2022), no.~2, 322--333.
+
+\bibitem{factorial}
+A. A. Suslin, \bibdoi{10.1070/SM1977v031n04ABEH003717}{On stably
+free modules}, Math. USSR-Sb. \textbf{31} (1977), no.~4, 479--491.
+
+\bibitem{Suslin}
+A. A. Suslin, \bibdoi{10.1070/IM1977v011n02ABEH001709}{On the
+structure of the special linear group over polynomial rings},
+Math. USSR-Izv. \textbf{11} (1977), no.~2, 221--238.
+
+\bibitem{SV}
+L. N. Vaserstein and A. A. Suslin,
+\bibdoi{10.1070/IM1976v010n05ABEH001822}{Serre's problem on projective
+modules over polynomial rings, and algebraic \(K\)-theory},
+Math. USSR-Izv. \textbf{10} (1976), no.~5, 937--1001.
+
+\bibitem{WeibelBook}
+C. A. Weibel, \bibdoi{10.1090/gsm/145}{The \(K\)-book: An
+Introduction to Algebraic \(K\)-Theory}, Graduate Studies in Math.
+\textbf{145}, American Mathematical Society, Providence, RI, 2013.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,29 @@
+{
+  "title": "The Bass–Quillen conjecture in dimension five in mixed characteristic for primes at least five",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>For every Noetherian regular local ring (R, 𝔪) of mixed characteristic (0, p) with d = dim R ≤ 5 and p ≥ 5, every finitely generated projective module over R[T₁, …, Tₛ] is free for every finite s (Theorem I). This includes d = p = 5 with arbitrary ramification, without excellence or Henselianity. The key step is to complete a unimodular four-row symplectically. An integral matrix on a quadric permits a change of frame modulo p, after which a finite projection gives a linear entry. For every prime and every d ≥ 4, raising the first entry of a unimodular d-row over R[T] to a suitable power of p makes the row elementary. In dimension four, powers prime to p act bijectively on elementary orbits (Theorem II). In dimension six and for p ≥ 5, we reduce symplectic completion of four-rows to rows with a constant entry. For p ≥ 7 we obtain completion if the corresponding hypersurface over the completed base is regular or empty after inverting p (Theorem III).</p>",
+  "keywords": [
+    "Bass-Quillen conjecture",
+    "projective modules",
+    "mixed characteristic",
+    "regular local rings",
+    "unimodular rows",
+    "symplectic completion"
+  ]
+}
