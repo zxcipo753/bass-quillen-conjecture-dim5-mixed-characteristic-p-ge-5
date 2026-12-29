@@ -7,6 +7,8 @@ For every Noetherian regular local ring $(R,\mathfrak m)$ of mixed characteristi
 Qian Peng and Peiwei Wu · December 29, 2026  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
+This dimension-five intermediate result is being folded into our all-dimension mixed-characteristic Bass–Quillen program. The note will remain available on GitHub only, with no separate Zenodo deposit.
+
 ## The one-variable results
 
 Write $d=\dim R$ and $P_j(a,v)=(a^j,v)$. All rows in the table are unimodular over $R[T]$.
@@ -36,7 +38,7 @@ Run the following commands from this directory with Python 3.9 or later and Tect
     OMP_NUM_THREADS=1 python3 -B verify.py
     tectonic main.tex
 
-The Python program uses only the standard library. Its 17 groups test polynomial identities, interpolation, matrix products, orders of multiplication, exponent arithmetic, and examples showing the limits of particular reductions. The geometric existence arguments, the integral frame, cancellation and the freeness theorem require mathematical review.
+The Python program uses only the standard library. All 17 groups passed under Python 3.12.14. They test finite instances of polynomial identities, interpolation, matrix products, orders of multiplication, exponent arithmetic, and examples showing the limits of particular reductions. The geometric existence arguments, the integral frame, cancellation and the freeness theorem require mathematical review.
 
 To check the distributed files before rebuilding, run the following command.
 
